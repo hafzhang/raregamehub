@@ -1,14 +1,13 @@
 {
   "slug": "site",
   "name": "RareGameHub",
-  "domain": "https://raregamehub.com",
   "homeTitle": "RareGameHub — Daily Rare-Answer Games & Today's Answers",
   "homeDescription": "Find today's answers for Krillion, Minellion, Undrillion, Fortkrillion and more daily rare-answer trivia games. Updated every day.",
   "games": [
-    { "slug": "krillion-answers", "name": "Krillion", "path": "/krillion-answers/" },
-    { "slug": "krillion-unlimited", "name": "Krillion Unlimited", "path": "/krillion-unlimited/" },
-    { "slug": "minellion", "name": "Minellion", "path": "/minellion/" },
-    { "slug": "undrillion", "name": "Undrillion", "path": "/undrillion/" },
-    { "slug": "fortkrillion", "name": "Fortkrillion", "path": "/fortkrillion/" }
+    { "slug": "krillion", "name": "Krillion", "path": "/krillion-answers/", "blurb": "Ocean-depth trivia game" },
+    { "slug": "krillion-unlimited", "name": "Krillion Unlimited", "path": "/krillion-unlimited/", "blurb": "Practice dives & share codes" },
+    { "slug": "minellion", "name": "Minellion", "path": "/minellion/", "blurb": "Minecraft daily dig" },
+    { "slug": "undrillion", "name": "Undrillion", "path": "/undrillion/", "blurb": "Irish-themed rare answers" },
+    { "slug": "fortkrillion", "name": "Fortkrillion", "path": "/fortkrillion/", "blurb": "Fortnite locations & skins" }
   ]
 }

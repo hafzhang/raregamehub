@@ -1,1 +1,40 @@
-{}
+{
+  "krillion": [
+    {
+      "date": "2026-12-06",
+      "prompts": [
+        { "index": 1, "prompt": "Name a country that starts with Z", "answers": [{ "text": "Zambia" }, { "text": "Zimbabwe" }] },
+        { "index": 2, "prompt": "Name a winter sport", "answers": [{ "text": "Skiing" }, { "text": "Curling" }, { "text": "Biathlon" }] },
+        { "index": 3, "prompt": "Name a type of pasta", "answers": [{ "text": "Spaghetti" }, { "text": "Farfalle" }, { "text": "Pappardelle" }] },
+        { "index": 4, "prompt": "Name an ocean trench", "answers": [{ "text": "Mariana Trench" }, { "text": "Tonga Trench" }] }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "prompts": [
+        { "index": 1, "prompt": "Name a species of great ape", "answers": [{ "text": "Bonobo" }, { "text": "Orangutan" }, { "text": "Chimpanzee" }, { "text": "Gorilla" }] },
+        { "index": 2, "prompt": "Name an ocean trench", "answers": [{ "text": "Sunda Trench" }, { "text": "Kurile-Kamchatka Trench" }, { "text": "Puerto Rico Trench" }, { "text": "Tonga Trench" }, { "text": "Mariana Trench" }] },
+        { "index": 3, "prompt": "Name a type of cloud", "answers": [{ "text": "Lenticularis" }, { "text": "Altocumulus" }, { "text": "Nimbostratus" }, { "text": "Cirrus" }, { "text": "Cumulus" }] },
+        { "index": 4, "prompt": "Name a winter sport", "answers": [{ "text": "Skeleton" }, { "text": "Biathlon" }, { "text": "Curling" }, { "text": "Snowboarding" }, { "text": "Skiing" }] }
+      ]
+    }
+  ],
+  "minellion": [
+    {
+      "date": "2026-12-06",
+      "prompts": [
+        { "index": 1, "prompt": "Name a Minecraft food item", "answers": [{ "text": "Bread" }, { "text": "Golden Apple" }, { "text": "Suspicious Stew" }] },
+        { "index": 2, "prompt": "Name a Minecraft enchantment", "answers": [{ "text": "Sharpness" }, { "text": "Mending" }, { "text": "Swift Sneak" }] },
+        { "index": 3, "prompt": "Name a redstone component", "answers": [{ "text": "Repeater" }, { "text": "Observer" }, { "text": "Sculk Sensor" }] }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "prompts": [
+        { "index": 1, "prompt": "Name a Minecraft rare block", "answers": [{ "text": "Ancient Debris" }, { "text": "Emerald Block" }, { "text": "Diamond Block" }] },
+        { "index": 2, "prompt": "Name a Minecraft mob", "answers": [{ "text": "Elder Guardian" }, { "text": "Endermite" }, { "text": "Warden" }] },
+        { "index": 3, "prompt": "Name a Minecraft biome", "answers": [{ "text": "Deep Dark" }, { "text": "Eroded Badlands" }, { "text": "Mushroom Fields" }] }
+      ]
+    }
+  ]
+}

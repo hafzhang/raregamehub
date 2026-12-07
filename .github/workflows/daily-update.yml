@@ -2,9 +2,8 @@ name: Daily Game Answers Update
 
 on:
   schedule:
-    # Krillion resets at midnight New York = UTC 05:00
-    # Run 10 min later to allow krillion.run to publish answers
-    - cron: "10 5 * * *"
+    # 北京时间 13:05 = UTC 05:05，在纽约午夜收盘后 5 分钟
+    - cron: "5 5 * * *"
   workflow_dispatch:  # Manual trigger from GitHub Actions tab
 
 jobs:

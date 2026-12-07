@@ -4,6 +4,7 @@ import site from '../data/site.json';
 
 const today = new Date();
 const dateStr = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const siteOrigin = Astro.site ? Astro.site.origin : 'https://raregamehub.vercel.app';
 
 // 首页结构化数据
 const structuredData = {
@@ -12,13 +13,13 @@ const structuredData = {
     {
       '@type': 'WebSite',
       name: 'RareGameHub',
-      url: 'https://raregamehub.com',
+      url: siteOrigin,
       description: site.homeDescription,
     },
     {
       '@type': 'Organization',
       name: 'RareGameHub',
-      url: 'https://raregamehub.com',
+      url: siteOrigin,
     },
   ],
 };

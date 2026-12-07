@@ -7,12 +7,17 @@ interface Props {
   title: string;
   description: string;
   structured?: Record<string, any>;
+  noindex?: boolean;
 }
 
-const { title, description, structured } = Astro.props;
-const canonical = Astro.url.origin + Astro.url.pathname.replace(/\/$/, '') + '/';
----
+const { title, description, structured, noindex = false } = Astro.props;
 
+// 站内路径统一由 Astro.site 派生，避免出现「页面在 A、canonical 指 B」的割裂
+const siteOrigin = Astro.site ? Astro.site.origin : Astro.url.origin;
+const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(pathname, siteOrigin).href;
+const ogImage = new URL('/og-image.png', siteOrigin).href;
+---
 <!doctype html>
 <html lang="en">
   <head>
@@ -25,8 +30,14 @@ const canonical = Astro.url.origin + Astro.url.pathname.replace(/\/$/, '') + '/'
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="robots" content="index, follow, max-snippet:-1" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1'} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {structured && <StructuredData data={structured} />}
   </head>

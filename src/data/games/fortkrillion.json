@@ -4,9 +4,9 @@
   "officialUrl": "https://fortkrillion.example.com",
   "seo": {
     "title": "Fortkrillion Answer Today — Fortnite Rare Answer Guide",
-    "description": "Get today's Fortkrillion Fortnite-themed rare answers. Named locations, skins, weapons and more with rarity tiers."
+    "description": "Get today's Fortkrillion Fortnite-themed rare answers for all 7 prompts. Named locations, skins, weapons and more with rarity tiers."
   },
-  "updatedAt": "2026-12-07T00:05:00+08:00",
+  "updatedAt": "2026-12-07T13:05:00+08:00",
   "answers": {
     "date": "2026-12-07",
     "prompts": [
@@ -18,17 +18,54 @@
         { "text": "Tilted Towers", "tier": "Plankton", "points": 10 }
       ]},
       { "index": 2, "prompt": "Name a Fortnite weapon", "answers": [
-        { "text": "Pump Shotgun", "tier": "Plankton", "points": 10 },
+        { "text": "Boom Sniper Rifle", "tier": "One in a Krillion", "points": 100 },
+        { "text": "Rail Gun", "tier": "Deep Cut", "points": 85 },
+        { "text": "Dragon Breath Shotgun", "tier": "Rare", "points": 60 },
         { "text": "Combat SMG", "tier": "Schooler", "points": 30 },
-        { "text": "Dragon Breath Shotgun", "tier": "Rare", "points": 60 }
+        { "text": "Pump Shotgun", "tier": "Plankton", "points": 10 }
+      ]},
+      { "index": 3, "prompt": "Name a Fortnite skin or outfit", "answers": [
+        { "text": "Renegade Raider", "tier": "One in a Krillion", "points": 100 },
+        { "text": "Raven", "tier": "Deep Cut", "points": 85 },
+        { "text": "Midas", "tier": "Rare", "points": 60 },
+        { "text": "Jonesy", "tier": "Schooler", "points": 30 },
+        { "text": "Peely", "tier": "Plankton", "points": 10 }
+      ]},
+      { "index": 4, "prompt": "Name a Fortnite emote", "answers": [
+        { "text": "Electro Shuffle", "tier": "One in a Krillion", "points": 100 },
+        { "text": "Orange Justice", "tier": "Deep Cut", "points": 85 },
+        { "text": "Take the L", "tier": "Rare", "points": 60 },
+        { "text": "Default Dance", "tier": "Schooler", "points": 30 },
+        { "text": "Floss", "tier": "Plankton", "points": 10 }
+      ]},
+      { "index": 5, "prompt": "Name a Fortnite weapon rarity", "answers": [
+        { "text": "Exotic", "tier": "One in a Krillion", "points": 100 },
+        { "text": "Mythic", "tier": "Deep Cut", "points": 85 },
+        { "text": "Legendary", "tier": "Rare", "points": 60 },
+        { "text": "Epic", "tier": "Schooler", "points": 30 },
+        { "text": "Common", "tier": "Plankton", "points": 10 }
+      ]},
+      { "index": 6, "prompt": "Name a Fortnite vehicle", "answers": [
+        { "text": "Baller", "tier": "One in a Krillion", "points": 100 },
+        { "text": "Choppa", "tier": "Deep Cut", "points": 85 },
+        { "text": "Quadcrasher", "tier": "Rare", "points": 60 },
+        { "text": "ATK", "tier": "Schooler", "points": 30 },
+        { "text": "Battle Bus", "tier": "Plankton", "points": 10 }
+      ]},
+      { "index": 7, "prompt": "Name a Fortnite chapter or season", "answers": [
+        { "text": "Season OG", "tier": "One in a Krillion", "points": 100 },
+        { "text": "Chapter 4", "tier": "Deep Cut", "points": 85 },
+        { "text": "Chapter 3", "tier": "Rare", "points": 60 },
+        { "text": "Chapter 2", "tier": "Schooler", "points": 30 },
+        { "text": "Chapter 1", "tier": "Plankton", "points": 10 }
       ]}
     ]
   },
   "recentAnswers": [
-    { "date": "2026-12-07", "summary": "Named locations, weapons, skins..." }
+    { "date": "2026-12-07", "summary": "Named locations, weapons, skins, emotes, rarities, vehicles, seasons" }
   ],
   "content": {
-    "howToPlay": "<p>Fortkrillion is the Fortnite-themed daily dive. 7 prompts, 25 seconds each, same rarity-based scoring as Krillion — but every answer must be a Fortnite thing: named locations, weapons, skins, emotes, map seasons, or item rarities.</p>",
+    "howToPlay": "<p>Fortkrillion is the Fortnite-themed daily dive. <strong>7 prompts</strong>, 25 seconds each, same rarity-based scoring as Krillion — but every answer must be a Fortnite thing: named locations, weapons, skins, emotes, map seasons, or item rarities.</p>",
     "rules": "<p>Uses identical tier system to Krillion. Rarer in-game items = deeper dive.</p>",
     "modes": "<p>Daily Dive resets at midnight ET. Practice rounds available.</p>",
     "tips": [

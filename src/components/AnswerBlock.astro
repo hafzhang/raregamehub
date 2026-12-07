@@ -6,6 +6,12 @@ interface Props {
 const { game } = Astro.props;
 const answers = game?.answers?.prompts || [];
 
+const updatedStr = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Shanghai',
+  year: 'numeric', month: 'short', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hour12: false,
+}).format(new Date(game.updatedAt)).replace(',', '') + ' (UTC+8)';
+
 const tierClass: Record<string, string> = {
   'Plankton': 'tier-plankton',
   'Too Clever': 'tier-too-clever',
@@ -37,7 +43,7 @@ function groupBy(arr: any[], key: string): [string, any[]][] {
 <section class="bg-gradient-to-br from-brand-50 to-white border border-brand-600 rounded-xl p-6 mb-8">
   <div class="flex items-center justify-between mb-4">
     <h2 class="text-xl font-bold text-gray-900">Today's {game.name} Answers</h2>
-    <span class="text-xs text-gray-500">Updated: {game.updatedAt}</span>
+    <span class="text-xs text-gray-500">Updated: {updatedStr}</span>
   </div>
 
   {answers.length > 0 ? (

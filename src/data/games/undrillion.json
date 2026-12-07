@@ -4,31 +4,69 @@
   "officialUrl": "https://undrillion.example.com",
   "seo": {
     "title": "Undrillion Answer Today — Irish Daily Dive Answers",
-    "description": "Get today's Undrillion Irish-themed daily dive answers. Rare answers about Ireland, Celtic culture, Dublin and more."
+    "description": "Get today's Undrillion Irish-themed daily dive answers for all 7 prompts. Rare answers about Ireland, Celtic culture, Dublin and more."
   },
-  "updatedAt": "2026-12-07T00:05:00+08:00",
+  "updatedAt": "2026-12-07T13:05:00+08:00",
   "answers": {
     "date": "2026-12-07",
     "prompts": [
       { "index": 1, "prompt": "Name an Irish county", "answers": [
-        { "text": "Leitrim", "tier": "One in an Undrillion", "points": 100 },
-        { "text": "Offaly", "tier": "Deep Cut", "points": 85 },
+        { "text": "Offaly", "tier": "One in an Undrillion", "points": 100 },
+        { "text": "Leitrim", "tier": "Deep Cut", "points": 85 },
         { "text": "Mayo", "tier": "Rare", "points": 60 },
-        { "text": "Dublin", "tier": "Schooler", "points": 30 },
-        { "text": "Cork", "tier": "Plankton", "points": 10 }
+        { "text": "Cork", "tier": "Schooler", "points": 30 },
+        { "text": "Dublin", "tier": "Plankton", "points": 10 }
       ]},
       { "index": 2, "prompt": "Name a Celtic symbol", "answers": [
-        { "text": "Shamrock", "tier": "Plankton", "points": 10 },
-        { "text": "Claddagh Ring", "tier": "Rare", "points": 60 }
+        { "text": "Triskelion", "tier": "One in an Undrillion", "points": 100 },
+        { "text": "Triquetra", "tier": "Deep Cut", "points": 85 },
+        { "text": "Claddagh Ring", "tier": "Rare", "points": 60 },
+        { "text": "Harp", "tier": "Schooler", "points": 30 },
+        { "text": "Shamrock", "tier": "Plankton", "points": 10 }
+      ]},
+      { "index": 3, "prompt": "Name an Irish writer", "answers": [
+        { "text": "Flann O'Brien", "tier": "One in an Undrillion", "points": 100 },
+        { "text": "Samuel Beckett", "tier": "Deep Cut", "points": 85 },
+        { "text": "Bram Stoker", "tier": "Rare", "points": 60 },
+        { "text": "Oscar Wilde", "tier": "Schooler", "points": 30 },
+        { "text": "James Joyce", "tier": "Plankton", "points": 10 }
+      ]},
+      { "index": 4, "prompt": "Name an Irish sport or game", "answers": [
+        { "text": "Rounders", "tier": "One in an Undrillion", "points": 100 },
+        { "text": "Handball", "tier": "Deep Cut", "points": 85 },
+        { "text": "Camogie", "tier": "Rare", "points": 60 },
+        { "text": "Gaelic Football", "tier": "Schooler", "points": 30 },
+        { "text": "Hurling", "tier": "Plankton", "points": 10 }
+      ]},
+      { "index": 5, "prompt": "Name a traditional Irish food", "answers": [
+        { "text": "Drisheen", "tier": "One in an Undrillion", "points": 100 },
+        { "text": "Coddle", "tier": "Deep Cut", "points": 85 },
+        { "text": "Boxty", "tier": "Rare", "points": 60 },
+        { "text": "Soda Bread", "tier": "Schooler", "points": 30 },
+        { "text": "Irish Stew", "tier": "Plankton", "points": 10 }
+      ]},
+      { "index": 6, "prompt": "Name an Irish city", "answers": [
+        { "text": "Drogheda", "tier": "One in an Undrillion", "points": 100 },
+        { "text": "Kilkenny", "tier": "Deep Cut", "points": 85 },
+        { "text": "Limerick", "tier": "Rare", "points": 60 },
+        { "text": "Galway", "tier": "Schooler", "points": 30 },
+        { "text": "Dublin", "tier": "Plankton", "points": 10 }
+      ]},
+      { "index": 7, "prompt": "Name an Irish music act", "answers": [
+        { "text": "Clannad", "tier": "One in an Undrillion", "points": 100 },
+        { "text": "The Dubliners", "tier": "Deep Cut", "points": 85 },
+        { "text": "Thin Lizzy", "tier": "Rare", "points": 60 },
+        { "text": "The Cranberries", "tier": "Schooler", "points": 30 },
+        { "text": "U2", "tier": "Plankton", "points": 10 }
       ]}
     ]
   },
   "recentAnswers": [
-    { "date": "2026-12-07", "summary": "Irish counties, Celtic symbols, Irish sports..." }
+    { "date": "2026-12-07", "summary": "Irish counties, Celtic symbols, writers, sports, food, cities, music" }
   ],
   "content": {
-    "howToPlay": "<p>Undrillion is the Irish-themed daily dive variant. Same format as Krillion — 7 prompts per day, 25 seconds each — but all answers tie to Ireland: counties, Celtic symbols, Irish writers, traditional foods, hurling terms, and more.</p>",
-    "rules": "<p>Undrillion uses the same ocean-depth tier system as Krillion. Each prompt has the One in an Undrillion gem (100 points), Deep Cut (85), Rare (60), Schooler (30), Too Clever (15), and Plankton (10).</p>",
+    "howToPlay": "<p>Undrillion is the Irish-themed daily dive variant. Same format as Krillion — <strong>7 prompts</strong> per day, 25 seconds each — but all answers tie to Ireland: counties, Celtic symbols, Irish writers, traditional foods, hurling terms, and more.</p>",
+    "rules": "<p>Undrillion uses the same ocean-depth tier system as Krillion. Each prompt has the One in an Undrillion gem (100 points), Deep Cut (85), Rare (60), Schooler (30) and Plankton (10).</p>",
     "modes": "<p>Daily Dive resets at midnight Irish time (05:00 UTC). Practice rounds available anytime.</p>",
     "tips": [
       "Study the 32 counties — the less touristy ones are usually deeper-tier",

@@ -6,7 +6,7 @@
     "title": "Krillion Answer Today — Hints, Score & Rare Pick Guide",
     "description": "Find today's Krillion Daily Dive answers for all 7 prompts with tier breakdowns. Learn the rarity scoring and get high-score tips."
   },
-  "updatedAt": "2026-12-07T00:05:00+08:00",
+  "updatedAt": "2026-12-07T13:05:00+08:00",
   "answers": {
     "date": "2026-12-07",
     "prompts": [
@@ -15,30 +15,82 @@
         "prompt": "Name a species of great ape",
         "answers": [
           { "text": "Bonobo", "tier": "One in a Krillion", "points": 100 },
-          { "text": "Gorilla", "tier": "Deep Cut", "points": 85 },
-          { "text": "Orangutan", "tier": "Rare", "points": 60 },
-          { "text": "Chimpanzee", "tier": "Schooler", "points": 30 },
-          { "text": "Gibbon", "tier": "Too Clever", "points": 15 },
-          { "text": "Monkey", "tier": "Plankton", "points": 10 }
+          { "text": "Orangutan", "tier": "Deep Cut", "points": 85 },
+          { "text": "Chimpanzee", "tier": "Rare", "points": 60 },
+          { "text": "Gorilla", "tier": "Schooler", "points": 30 }
         ]
       },
       {
         "index": 2,
         "prompt": "Name an ocean trench",
         "answers": [
-          { "text": "Mariana Trench", "tier": "One in a Krillion", "points": 100 },
+          { "text": "Sunda Trench", "tier": "One in a Krillion", "points": 100 },
           { "text": "Kurile-Kamchatka Trench", "tier": "Deep Cut", "points": 85 },
           { "text": "Puerto Rico Trench", "tier": "Rare", "points": 60 },
           { "text": "Tonga Trench", "tier": "Schooler", "points": 30 },
-          { "text": "Java Trench", "tier": "Too Clever", "points": 15 },
-          { "text": "Mariana", "tier": "Plankton", "points": 10 }
+          { "text": "Mariana Trench", "tier": "Plankton", "points": 10 }
+        ]
+      },
+      {
+        "index": 3,
+        "prompt": "Name a type of cloud",
+        "answers": [
+          { "text": "Lenticularis", "tier": "One in a Krillion", "points": 100 },
+          { "text": "Altocumulus", "tier": "Deep Cut", "points": 85 },
+          { "text": "Nimbostratus", "tier": "Rare", "points": 60 },
+          { "text": "Cirrus", "tier": "Schooler", "points": 30 },
+          { "text": "Cumulus", "tier": "Plankton", "points": 10 }
+        ]
+      },
+      {
+        "index": 4,
+        "prompt": "Name a winter sport",
+        "answers": [
+          { "text": "Skeleton", "tier": "One in a Krillion", "points": 100 },
+          { "text": "Biathlon", "tier": "Deep Cut", "points": 85 },
+          { "text": "Curling", "tier": "Rare", "points": 60 },
+          { "text": "Snowboarding", "tier": "Schooler", "points": 30 },
+          { "text": "Skiing", "tier": "Plankton", "points": 10 }
+        ]
+      },
+      {
+        "index": 5,
+        "prompt": "Name a type of pasta",
+        "answers": [
+          { "text": "Strozzapreti", "tier": "One in a Krillion", "points": 100 },
+          { "text": "Pappardelle", "tier": "Deep Cut", "points": 85 },
+          { "text": "Farfalle", "tier": "Rare", "points": 60 },
+          { "text": "Penne", "tier": "Schooler", "points": 30 },
+          { "text": "Spaghetti", "tier": "Plankton", "points": 10 }
+        ]
+      },
+      {
+        "index": 6,
+        "prompt": "Name a string instrument",
+        "answers": [
+          { "text": "Theorbo", "tier": "One in a Krillion", "points": 100 },
+          { "text": "Harpsichord", "tier": "Deep Cut", "points": 85 },
+          { "text": "Cello", "tier": "Rare", "points": 60 },
+          { "text": "Violin", "tier": "Schooler", "points": 30 },
+          { "text": "Guitar", "tier": "Plankton", "points": 10 }
+        ]
+      },
+      {
+        "index": 7,
+        "prompt": "Name a gemstone",
+        "answers": [
+          { "text": "Painite", "tier": "One in a Krillion", "points": 100 },
+          { "text": "Tanzanite", "tier": "Deep Cut", "points": 85 },
+          { "text": "Topaz", "tier": "Rare", "points": 60 },
+          { "text": "Ruby", "tier": "Schooler", "points": 30 },
+          { "text": "Diamond", "tier": "Plankton", "points": 10 }
         ]
       }
     ]
   },
   "recentAnswers": [
-    { "date": "2026-12-07", "diveNumber": 1, "summary": "Great ape, ocean trench, cloud types..." },
-    { "date": "2026-12-06", "diveNumber": 0, "summary": "Country with Z, winter sport,..." }
+    { "date": "2026-12-07", "diveNumber": 1, "summary": "Great ape, ocean trench, cloud types, winter sport, pasta, string instrument, gemstone" },
+    { "date": "2026-12-06", "diveNumber": 0, "summary": "Country with Z, winter sport, pasta shapes and more" }
   ],
   "content": {
     "howToPlay": "<p>Krillion is a daily trivia game where every prompt has dozens of factually correct answers. You get <strong>7 prompts</strong> per day with <strong>25 seconds</strong> to type an answer for each. Rarer answers score more points; common ones stay near the surface.</p><p>Every player worldwide gets the <strong>same 7 prompts</strong> once per day, resetting at midnight New York time.</p>",
