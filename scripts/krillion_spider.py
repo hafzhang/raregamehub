@@ -106,6 +106,23 @@ def _parse_dive_page(html: str) -> list[dict]:
 
         prompts.append(prompt_data)
 
+    # 旧结构（h3 存在且带答案）直接返回
+    if prompts:
+        return prompts
+
+    # 新结构（2026-12 起）：只有 7 个 prompt，答案要等 6~10 天后才发布
+    # prompt 列表在页面第一个 <ol> 里，每项一个 <li><span>...
+    for ol in soup.find_all("ol"):
+        lis = ol.find_all("li", recursive=False)
+        if len(lis) == 7:
+            out = []
+            for i, li in enumerate(lis, 1):
+                span = li.find("span")
+                text = (span or li).get_text(" ", strip=True)
+                text = re.sub(r"\s+\d+$", "", text).strip()  # 去掉末尾引用编号
+                out.append({"index": i, "prompt": text, "answers": []})
+            return out
+
     return prompts
 
 def fetch_today() -> dict:
@@ -123,6 +140,11 @@ def fetch_today() -> dict:
     resp2 = client.get(dive_url)
     resp2.raise_for_status()
     prompts = _parse_dive_page(resp2.text)
+    if not prompts:
+        raise ValueError(f"No prompts parsed from {dive_url}")
+
+    # krillion.run 从 2026-12 起，新 dive 只公布 prompt，答案要 6~10 天后才发布
+    answers_pending = all(not p["answers"] for p in prompts)
 
     client.close()
 
@@ -137,6 +159,7 @@ def fetch_today() -> dict:
             "date": today_str,
             "diveNumber": latest_num,
             "sourceUrl": dive_url,
+            "pending": answers_pending,
             "prompts": prompts,
         }
         game["updatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
@@ -160,6 +183,7 @@ def fetch_today() -> dict:
                 "date": today_str,
                 "diveNumber": latest_num,
                 "sourceUrl": dive_url,
+                "pending": answers_pending,
                 "prompts": prompts,
             },
             "recentAnswers": [{"date": today_str, "diveNumber": latest_num}],
@@ -176,4 +200,5 @@ def fetch_today() -> dict:
 
 if __name__ == "__main__":
     data = fetch_today()
-    print(f"✅ Krillion: Dive #{data['answers']['diveNumber']}, {len(data['answers']['prompts'])} prompts")
+    status = "pending" if data["answers"].get("pending") else "answers published"
+    print(f"Krillion: Dive #{data['answers']['diveNumber']}, {len(data['answers']['prompts'])} prompts ({status})")
