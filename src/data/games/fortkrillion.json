@@ -1,0 +1,45 @@
+{
+  "slug": "fortkrillion",
+  "name": "Fortkrillion",
+  "officialUrl": "https://fortkrillion.example.com",
+  "seo": {
+    "title": "Fortkrillion Answer Today — Fortnite Rare Answer Guide",
+    "description": "Get today's Fortkrillion Fortnite-themed rare answers. Named locations, skins, weapons and more with rarity tiers."
+  },
+  "updatedAt": "2026-12-07T00:05:00+08:00",
+  "answers": {
+    "date": "2026-12-07",
+    "prompts": [
+      { "index": 1, "prompt": "Name a Fortnite named location", "answers": [
+        { "text": "Catty Corner", "tier": "One in a Krillion", "points": 100 },
+        { "text": "Dirty Docks", "tier": "Deep Cut", "points": 85 },
+        { "text": "Retail Row", "tier": "Rare", "points": 60 },
+        { "text": "Pleasant Park", "tier": "Schooler", "points": 30 },
+        { "text": "Tilted Towers", "tier": "Plankton", "points": 10 }
+      ]},
+      { "index": 2, "prompt": "Name a Fortnite weapon", "answers": [
+        { "text": "Pump Shotgun", "tier": "Plankton", "points": 10 },
+        { "text": "Combat SMG", "tier": "Schooler", "points": 30 },
+        { "text": "Dragon Breath Shotgun", "tier": "Rare", "points": 60 }
+      ]}
+    ]
+  },
+  "recentAnswers": [
+    { "date": "2026-12-07", "summary": "Named locations, weapons, skins..." }
+  ],
+  "content": {
+    "howToPlay": "<p>Fortkrillion is the Fortnite-themed daily dive. 7 prompts, 25 seconds each, same rarity-based scoring as Krillion — but every answer must be a Fortnite thing: named locations, weapons, skins, emotes, map seasons, or item rarities.</p>",
+    "rules": "<p>Uses identical tier system to Krillion. Rarer in-game items = deeper dive.</p>",
+    "modes": "<p>Daily Dive resets at midnight ET. Practice rounds available.</p>",
+    "tips": [
+      "Named locations change each season — older spots are deeper-tier",
+      "Mythic and Exotic weapons are obvious One in a Krillion candidates",
+      "Emotes and skins from older passes are way rarer than current ones",
+      "Think of lesser-known POIs: 'Coral Castle', 'Holly Hedges', 'Misty Meadows'"
+    ],
+    "faq": [
+      { "q": "What is Fortkrillion?", "a": "Fortkrillion is a Fortnite-themed rare-answer trivia game using the Krillion dive format." },
+      { "q": "Does it update with new Fortnite seasons?", "a": "Yes — prompts refresh with each new Fortnite chapter and season." }
+    ]
+  }
+}

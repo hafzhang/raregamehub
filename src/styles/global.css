@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tw-prose-links: #2563eb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.7;
+  color: #1f2937;
+  background: #fafafa;
+}
+
+/* 答案 spoiler 折叠样式 */
+details > summary {
+  cursor: pointer;
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details > summary::before {
+  content: '▶';
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 0.7em;
+  transition: transform 0.2s;
+}
+details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+/* Tier 颜色 */
+.tier-plankton { color: #6b7280; }
+.tier-too-clever { color: #8b5cf6; }
+.tier-schooler { color: #10b981; }
+.tier-rare { color: #3b82f6; }
+.tier-deep-cut { color: #f97316; }
+.tier-one-in-a-krillion { color: #dc2626; font-weight: 700; }

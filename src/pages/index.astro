@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+
+const today = new Date();
+const dateStr = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+// 首页结构化数据
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'RareGameHub',
+      url: 'https://raregamehub.com',
+      description: site.homeDescription,
+    },
+    {
+      '@type': 'Organization',
+      name: 'RareGameHub',
+      url: 'https://raregamehub.com',
+    },
+  ],
+};
+---
+<Base title={site.homeTitle} description={site.homeDescription} structured={structuredData}>
+  <!-- H1 -->
+  <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
+    Daily Rare-Answer Games — Find Today's Answers
+  </h1>
+  <p class="text-lg text-gray-600 mb-2">
+    Every day, millions of players compete in rare-answer trivia games.
+    Our team tracks and publishes the latest answers so you can plan your strategy.
+  </p>
+  <p class="text-sm text-gray-500 mb-8">Last updated: {dateStr}</p>
+
+  <!-- 游戏卡片矩阵 -->
+  <section class="mb-10">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Today's Games</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <a href="/krillion-answers/" class="block p-5 bg-white border border-gray-200 rounded-xl hover:border-brand-500 hover:shadow-md transition">
+        <h3 class="font-bold text-lg text-gray-900">Krillion</h3>
+        <p class="text-sm text-gray-500 mt-1">Ocean-depth trivia · 7 prompts daily</p>
+        <span class="inline-block mt-3 text-sm text-brand-600 font-semibold">Today's answers →</span>
+      </a>
+      <a href="/minellion/" class="block p-5 bg-white border border-gray-200 rounded-xl hover:border-brand-500 hover:shadow-md transition">
+        <h3 class="font-bold text-lg text-gray-900">Minellion</h3>
+        <p class="text-sm text-gray-500 mt-1">Minecraft daily dig · Bedrock depth</p>
+        <span class="inline-block mt-3 text-sm text-brand-600 font-semibold">Today's answers →</span>
+      </a>
+      <a href="/undrillion/" class="block p-5 bg-white border border-gray-200 rounded-xl hover:border-brand-500 hover:shadow-md transition">
+        <h3 class="font-bold text-lg text-gray-900">Undrillion</h3>
+        <p class="text-sm text-gray-500 mt-1">Irish-themed dive · Celtic culture</p>
+        <span class="inline-block mt-3 text-sm text-brand-600 font-semibold">Today's answers →</span>
+      </a>
+      <a href="/fortkrillion/" class="block p-5 bg-white border border-gray-200 rounded-xl hover:border-brand-500 hover:shadow-md transition">
+        <h3 class="font-bold text-lg text-gray-900">Fortkrillion</h3>
+        <p class="text-sm text-gray-500 mt-1">Fortnite locations, skins, weapons</p>
+        <span class="inline-block mt-3 text-sm text-brand-600 font-semibold">Today's answers →</span>
+      </a>
+      <a href="/krillion-unlimited/" class="block p-5 bg-white border border-gray-200 rounded-xl hover:border-brand-500 hover:shadow-md transition">
+        <h3 class="font-bold text-lg text-gray-900">Krillion Unlimited</h3>
+        <p class="text-sm text-gray-500 mt-1">Practice dives · 750+ games on demand</p>
+        <span class="inline-block mt-3 text-sm text-brand-600 font-semibold">Practice codes →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 品类描述（首页正文，不要抢内页词） -->
+  <section class="mb-10 prose max-w-none text-gray-700">
+    <h2 class="text-2xl font-bold text-gray-900 mb-3">What Are Daily Rare-Answer Games?</h2>
+    <p>
+      Daily rare-answer games are a fast-growing category of online trivia where players compete to name
+      answers that are as unusual as possible within a short timer. Unlike traditional trivia that rewards
+      "knowing the textbook answer", these games score players on <strong>rarity</strong> — the fewer people
+      who think of your answer, the higher your score.
+    </p>
+    <p>
+      The format is simple: <strong>7 prompts</strong>, each with a <strong>20–30 second clock</strong>,
+      and every prompt has <strong>60 to 200+ factually valid answers</strong>. Scores are tiered — common
+      answers earn minimal points, while truly obscure ones can be worth 5x more.
+    </p>
+
+    <h3 class="text-xl font-bold text-gray-900 mt-6 mb-3">Why Rarity Matters</h3>
+    <p>
+      Most trivia games measure knowledge depth by asking progressively harder questions. Rare-answer games
+      flip this: the <em>same question</em> is asked to everyone, and the score depends on how deep your
+      knowledge goes <em>within that single prompt</em>. Two players both answering "Minecraft" to a game-themed
+      prompt get the same base score — but one who says "Redstone Comparator" instead will score dramatically higher.
+    </p>
+
+    <h3 class="text-xl font-bold text-gray-900 mt-6 mb-3">Our Daily Update Schedule</h3>
+    <ul>
+      <li>New answers are published on this site every day within 5 minutes of each game's daily reset.</li>
+      <li>We verify tier assignments against multiple community sources before publishing.</li>
+      <li>The site tracks 5 active daily games and adds new variants monthly.</li>
+    </ul>
+  </section>
+
+  <!-- 每日小知识 -->
+  <section class="mb-10 p-6 bg-brand-50 border border-brand-600 rounded-xl">
+    <h2 class="text-lg font-bold text-gray-900 mb-2">Today's Dive Tip</h2>
+    <p class="text-gray-700">
+      The first prompt of any daily dive usually rewards the most creative thinking. Everyone types the
+      obvious answer first — spend an extra 3 seconds thinking of the <em>second</em> answer that came to mind.
+      That's your deep cut.
+    </p>
+  </section>
+</Base>

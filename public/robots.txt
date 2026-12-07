@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /archive/2025/
+
+Sitemap: https://raregamehub.com/sitemap-index.xml

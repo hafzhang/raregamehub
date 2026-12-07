@@ -1,0 +1,76 @@
+name: Daily Game Answers Update
+
+on:
+  schedule:
+    # Krillion resets at midnight New York = UTC 05:00
+    # Run 10 min later to allow krillion.run to publish answers
+    - cron: "10 5 * * *"
+  workflow_dispatch:  # Manual trigger from GitHub Actions tab
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python deps
+        run: pip install httpx beautifulsoup4
+
+      - name: Run spider
+        id: spider
+        run: python scripts/spider.py
+
+      - name: Diff check
+        id: diff
+        run: python scripts/diff_check.py
+        continue-on-error: true
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install npm deps
+        run: npm ci
+
+      - name: Build site
+        run: npm run build
+
+      - name: Verify answers in HTML
+        run: |
+          # 检查 krillion-answers 页面里确实有答案文本（产品方案硬约束）
+          if grep -q "One in a Krillion" dist/krillion-answers/index.html; then
+            echo "✅ Answers verified in HTML source"
+          else
+            echo "❌ Answers NOT found in HTML — site may render with JS"
+            exit 1
+          fi
+
+      - name: Commit data changes
+        run: |
+          git config user.name "RareGameHub Bot"
+          git config user.email "bot@raregamehub.com"
+          git add src/data/ scripts/errors.json -A
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "📅 Daily update: $(date -u +%Y-%m-%d)"
+            git push
+
+      - name: Notify on failure
+        if: failure()
+        env:
+          WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+        run: |
+          if [ -n "$WEBHOOK" ]; then
+            curl -X POST "$WEBHOOK" \
+              -H 'Content-Type: application/json' \
+              -d '{"msgtype":"text","text":{"content":"🚨 RareGameHub 失败！Actions: ${{ github.run_url }}"}}'
+          fi

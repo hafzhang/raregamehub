@@ -1,0 +1,22 @@
+---
+interface Props {
+  game: any;
+}
+
+const { game } = Astro.props;
+const recent = game?.recentAnswers || [];
+---
+<section>
+  <h2 class="text-2xl font-bold text-gray-900 mb-4">Recent 7 Days</h2>
+  <details class="mb-4">
+    <summary class="text-brand-600 font-semibold">Show past answers</summary>
+    <ul class="mt-3 space-y-2 text-gray-700">
+      {recent.slice().reverse().map((r: any) => (
+        <li class="flex gap-2">
+          <span class="text-gray-500 font-mono text-sm w-24">{r.date}</span>
+          <span>{r.summary || `Dive #${r.diveNumber || '?'}`}</span>
+        </li>
+      ))}
+    </ul>
+  </details>
+</section>

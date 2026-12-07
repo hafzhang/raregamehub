@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'HowTo',
+      name: 'How to Play Krillion and Daily Rare-Answer Games',
+      description: 'Complete beginner guide to the daily rare-answer trivia game format.',
+      step: [
+        { '@type': 'HowToStep', 'position': 1, 'text': 'Open the game at daily reset (midnight local time)' },
+        { '@type': 'HowToStep', 'position': 2, 'text': 'Read each prompt — there are always 7 per day' },
+        { '@type': 'HowToStep', 'position': 3, 'text': 'Type your answer within 25 seconds' },
+        { '@type': 'HowToStep', 'position': 4, 'text': 'Rarer answers score more points — think past the obvious' },
+        { '@type': 'HowToStep', 'position': 5, 'text': 'Review the tier breakdown after each prompt ends' },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        { '@type': 'Question', 'name': 'How rare is rare?', 'acceptedAnswer': { '@type': 'Answer', 'text': 'Typically less than 5% of players think of a Deep Cut tier answer. One in a Krillion picks are truly unique.' } },
+      ],
+    },
+  ],
+};
+---
+<Base
+  title="How to Play Krillion & Rare-Answer Games — Complete Guide"
+  description="Complete beginner guide to Krillion, Minellion and other daily rare-answer games. Learn scoring, rarity tiers, and how to go deeper."
+  structured={structuredData}
+>
+  <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6">
+    How to Play Daily Rare-Answer Games
+  </h1>
+
+  <section class="prose max-w-none text-gray-700 mb-10">
+    <h2 class="text-2xl font-bold text-gray-900">The Core Format</h2>
+    <p>
+      Every rare-answer game follows the same rules, no matter what the theme:
+    </p>
+    <ol>
+      <li><strong>7 prompts per day.</strong> Everyone worldwide gets the same set.</li>
+      <li><strong>25 seconds per prompt.</strong> Read, think, type.</li>
+      <li><strong>Dozens of valid answers.</strong> The game accepts 60–200+ answers per prompt.</li>
+      <li><strong>Score by rarity.</strong> The fewer people who typed your answer, the more points you earn.</li>
+    </ol>
+
+    <h2 class="text-2xl font-bold text-gray-900 mt-8">The Rarity Tier System</h2>
+    <p>
+      Most games use a 6-tier system. Exact names vary (ocean depths for Krillion, block depths for Minellion),
+      but the scoring pattern is the same:
+    </p>
+    <table class="w-full border-collapse">
+      <thead>
+        <tr class="bg-gray-100">
+          <th class="border p-2 text-left">Tier</th>
+          <th class="border p-2 text-left">Points</th>
+          <th class="border p-2 text-left">Frequency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="border p-2">Plankton / Basic</td><td class="border p-2">10</td><td class="border p-2">~40% of players</td></tr>
+        <tr><td class="border p-2">Too Clever / Uncommon</td><td class="border p-2">15</td><td class="border p-2">~25%</td></tr>
+        <tr><td class="border p-2">Schooler / Common</td><td class="border p-2">30</td><td class="border p-2">~15%</td></tr>
+        <tr><td class="border p-2">Rare</td><td class="border p-2">60</td><td class="border p-2">~10%</td></tr>
+        <tr><td class="border p-2">Deep Cut</td><td class="border p-2">85</td><td class="border p-2">~7%</td></tr>
+        <tr><td class="border p-2">One in a Krillion / Mythic</td><td class="border p-2">100</td><td class="border p-2">~1%</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="text-2xl font-bold text-gray-900 mt-8">Game Modes</h2>
+    <p>
+      All games have two basic modes:
+    </p>
+    <p><strong>Daily</strong> — one fresh set every 24 hours, resets at midnight (the time zone varies by game),
+      identical for all players worldwide. This is where streaks and percentile rankings are measured.</p>
+    <p><strong>Unlimited / Practice</strong> — play older dives as many times as you want, at your own pace.
+      No streak impact, just warm-up or pure fun.</p>
+
+    <h2 class="text-2xl font-bold text-gray-900 mt-8">Five Tips to Score Higher</h2>
+    <ol>
+      <li><strong>Skip, don't guess.</strong> A timeout or miss gives zero points but no penalty. A wrong answer sometimes costs more in confidence than points.</li>
+      <li><strong>Three-second pause.</strong> After reading the prompt and blurting out the first answer, pause 3 seconds. The second thing that pops into your head is usually rarer.</li>
+      <li><strong>Study the answer sheet.</strong> After each round, the game shows the full tier breakdown. Remember which answers scored big — they cycle back in future themes.</li>
+      <li><strong>Themed practice.</strong> If the daily has a geography theme, run 2–3 geography Unlimited dives beforehand to warm up.</li>
+      <li><strong>One hint per prompt.</strong> Most games give a free hint per prompt. Use it when you can't get past the obvious — it reveals the rarity direction.</li>
+    </ol>
+
+    <h2 class="text-2xl font-bold text-gray-900 mt-8">When Do Games Reset?</h2>
+    <ul>
+      <li><strong>Krillion</strong> — midnight New York (05:00 UTC)</li>
+      <li><strong>Minellion</strong> — midnight UTC</li>
+      <li><strong>Undrillion</strong> — midnight Irish time (05:00 UTC)</li>
+      <li><strong>Fortkrillion</strong> — midnight ET (same as Krillion)</li>
+    </ul>
+
+    <h2 class="text-2xl font-bold text-gray-900 mt-8">Frequently Asked</h2>
+    <p><strong>Is there only one One in a Krillion per prompt?</strong> Yes — each prompt has exactly one designated "crown jewel" answer worth 100 points.</p>
+    <p><strong>Does the game know my answer is valid?</strong> The game maintains a curated word list per prompt. Answers must match something on that list to score.</p>
+    <p><strong>Can I play old days?</strong> Yes, through Unlimited or Archive modes — though your Daily streak only counts for today.</p>
+  </section>
+</Base>

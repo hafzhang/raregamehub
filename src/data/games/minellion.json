@@ -1,0 +1,54 @@
+{
+  "slug": "minellion",
+  "name": "Minellion",
+  "officialUrl": "https://minellion.io",
+  "seo": {
+    "title": "Minellion Answer Today — Minecraft Daily Dig Answers & Tips",
+    "description": "Find today's Minellion Minecraft Daily Dig answers for all 7 prompts. Learn the block-based rarity tiers and get Creeper Party tips."
+  },
+  "updatedAt": "2026-12-07T00:05:00+08:00",
+  "answers": {
+    "date": "2026-12-07",
+    "prompts": [
+      { "index": 1, "prompt": "Name a Minecraft rare block", "answers": [
+        { "text": "Ancient Debris", "tier": "Mythic", "depth": 30 },
+        { "text": "Emerald Block", "tier": "Legendary", "depth": 18 },
+        { "text": "Diamond Block", "tier": "Deep Cut", "depth": 14 },
+        { "text": "Gold Block", "tier": "Rare", "depth": 10 },
+        { "text": "Iron Block", "tier": "Uncommon", "depth": 8 },
+        { "text": "Coal Block", "tier": "Basic", "depth": 6 }
+      ]},
+      { "index": 2, "prompt": "Name a Minecraft mob", "answers": [
+        { "text": "Endermite", "tier": "Mythic", "depth": 30 },
+        { "text": "Wither Skeleton", "tier": "Legendary", "depth": 18 },
+        { "text": "Ender Pearl", "tier": "Deep Cut", "depth": 14 },
+        { "text": "Creeper", "tier": "Rare", "depth": 10 },
+        { "text": "Zombie", "tier": "Uncommon", "depth": 8 },
+        { "text": "Cow", "tier": "Basic", "depth": 6 }
+      ]}
+    ]
+  },
+  "recentAnswers": [
+    { "date": "2026-12-07", "summary": "Rare Minecraft blocks, mobs, biomes..." },
+    { "date": "2026-12-06", "summary": "Food items, enchantments, redstone..." }
+  ],
+  "content": {
+    "howToPlay": "<p>Minellion is a Minecraft-themed daily dive. Everyone gets the same <strong>7 prompts</strong> with <strong>30 seconds</strong> to type a Minecraft name — blocks, mobs, items, biomes, enchantments, or redstone components.</p><p>Press <strong>Mine</strong> to submit. A skipped prompt or timeout pays zero blocks, so a quick safe answer often beats a long hunt.</p>",
+    "rules": "<p>Minellion uses a <strong>block-depth rarity system</strong> with 6 tiers instead of ocean. Rarer answers dig deeper toward Bedrock (128 blocks) and The Nether (129+):</p><ul><li>Basic (5–7 blocks)</li><li>Uncommon (8–11)</li><li>Rare (12–15)</li><li>Deep Cut (16–19)</li><li>Legendary (20–25)</li><li>Mythic (30 blocks — the one-in-a-Minellion gem)</li></ul>",
+    "modes": "<p><strong>Daily Dig</strong> — global shared challenge, resets at midnight UTC.</p><p><strong>Creeper Party</strong> — multiplayer with friends, 1v1 duels.</p><p><strong>Codex & Practice</strong> — non-timed rounds to learn the rarity codex.</p><p><strong>Endless / Hardcore</strong> — survival mode variants.</p>",
+    "tips": [
+      "Capitals don't matter — 'baked potato' and 'Baked Potato' score the same",
+      "A quick safe answer beats zero blocks from a timeout",
+      "Open 'Show one example' if stuck mid-prompt — it hints at the direction",
+      "Learn the rarity codex — some 'obvious' mobs are actually deep-tier",
+      "Endermites and phantom membranes are deeper than you think"
+    ],
+    "faq": [
+      { "q": "What is Minellion?", "a": "Minellion is an independent fan-made Minecraft trivia game where you name rare Minecraft blocks, mobs, biomes, and items in a daily dive format." },
+      { "q": "Is Minellion affiliated with Mojang?", "a": "No. Minellion is a community-made fan project not affiliated with Minecraft, Mojang, or Microsoft." },
+      { "q": "When does Minellion reset?", "a": "The Daily Dig resets at midnight UTC." },
+      { "q": "How many prompts per day?", "a": "Every Daily Dig has exactly 7 prompts, identical for all players." },
+      { "q": "Can I play multiplayer?", "a": "Yes, Creeper Party lets you play 1v1 exact-prompt friend duels." }
+    ]
+  }
+}

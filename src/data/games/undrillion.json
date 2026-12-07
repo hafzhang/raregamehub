@@ -1,0 +1,43 @@
+{
+  "slug": "undrillion",
+  "name": "Undrillion",
+  "officialUrl": "https://undrillion.example.com",
+  "seo": {
+    "title": "Undrillion Answer Today — Irish Daily Dive Answers",
+    "description": "Get today's Undrillion Irish-themed daily dive answers. Rare answers about Ireland, Celtic culture, Dublin and more."
+  },
+  "updatedAt": "2026-12-07T00:05:00+08:00",
+  "answers": {
+    "date": "2026-12-07",
+    "prompts": [
+      { "index": 1, "prompt": "Name an Irish county", "answers": [
+        { "text": "Leitrim", "tier": "One in an Undrillion", "points": 100 },
+        { "text": "Offaly", "tier": "Deep Cut", "points": 85 },
+        { "text": "Mayo", "tier": "Rare", "points": 60 },
+        { "text": "Dublin", "tier": "Schooler", "points": 30 },
+        { "text": "Cork", "tier": "Plankton", "points": 10 }
+      ]},
+      { "index": 2, "prompt": "Name a Celtic symbol", "answers": [
+        { "text": "Shamrock", "tier": "Plankton", "points": 10 },
+        { "text": "Claddagh Ring", "tier": "Rare", "points": 60 }
+      ]}
+    ]
+  },
+  "recentAnswers": [
+    { "date": "2026-12-07", "summary": "Irish counties, Celtic symbols, Irish sports..." }
+  ],
+  "content": {
+    "howToPlay": "<p>Undrillion is the Irish-themed daily dive variant. Same format as Krillion — 7 prompts per day, 25 seconds each — but all answers tie to Ireland: counties, Celtic symbols, Irish writers, traditional foods, hurling terms, and more.</p>",
+    "rules": "<p>Undrillion uses the same ocean-depth tier system as Krillion. Each prompt has the One in an Undrillion gem (100 points), Deep Cut (85), Rare (60), Schooler (30), Too Clever (15), and Plankton (10).</p>",
+    "modes": "<p>Daily Dive resets at midnight Irish time (05:00 UTC). Practice rounds available anytime.</p>",
+    "tips": [
+      "Study the 32 counties — the less touristy ones are usually deeper-tier",
+      "Think in Irish: 'GAA', 'hurley', 'sliotar' — English common answers score less",
+      "Oscar Wilde and W.B. Yeats are Schooler tier; lesser-known poets go deeper"
+    ],
+    "faq": [
+      { "q": "What is Undrillion?", "a": "Undrillion is the Irish-themed variant of the daily rare-answer trivia game, focused on Ireland, Celtic culture, and Irish topics." },
+      { "q": "How is it different from Krillion?", "a": "Same gameplay format (7 prompts, 25s each) but every prompt is Irish-themed." }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import history from '../../data/daily-history.json';
+const games = Object.keys(history || {});
+const today = new Date();
+const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+---
+<Base
+  title="Krillion Past Answers Archive — Previous Dive Answers"
+  description="Browse past daily dive answers and prompts. Monthly archive of Krillion Daily Dive and other rare-answer games."
+>
+  <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Past Answers Archive</h1>
+  <p class="text-gray-600 mb-8">
+    Monthly archive of daily dive prompts and answers. Learn from history to score higher today.
+  </p>
+
+  {games.length > 0 ? (
+    <div class="space-y-8">
+      {games.map(slug => (
+        <section class="border border-gray-200 rounded-xl p-6 bg-white">
+          <h2 class="text-xl font-bold text-gray-900 mb-4 capitalize">{slug.replace('-', ' ')}</h2>
+          <div class="space-y-2">
+            {history[slug].slice().reverse().map(entry => (
+              <details class="border border-gray-200 rounded p-3">
+                <summary class="text-sm font-semibold text-gray-800">
+                  {entry.date}
+                </summary>
+                <ul class="mt-3 space-y-1 text-sm text-gray-700">
+                  {(entry.prompts || []).map(p => (
+                    <li>
+                      <strong>{p.index}. {p.prompt}</strong>
+                      <div class="text-gray-500 ml-4">
+                        {(p.answers || []).slice(0, 5).map(a => a.text).join(' · ')}{(p.answers?.length || 0) > 5 ? ' ...' : ''}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  ) : (
+    <p class="text-gray-500 italic">Archive is building. Historical answers accumulate as the site tracks daily dives.</p>
+  )}
+
+  <p class="text-sm text-gray-500 mt-8 border-t border-gray-200 pt-4">
+    <a href="/krillion-answers/" class="text-brand-600 hover:underline">→ See today's answers</a>
+  </p>
+</Base>

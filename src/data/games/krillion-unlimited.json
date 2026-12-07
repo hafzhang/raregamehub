@@ -1,0 +1,40 @@
+{
+  "slug": "krillion-unlimited",
+  "name": "Krillion Unlimited",
+  "officialUrl": "https://krillion.game/unlimited",
+  "seo": {
+    "title": "Krillion Unlimited Answers — Practice Dives & Share Codes",
+    "description": "Get Krillion Unlimited answer codes and dive IDs. Practice outside the daily reset with 750+ curated 7-round Krillion games."
+  },
+  "updatedAt": "2026-12-07T00:05:00+08:00",
+  "answers": {
+    "date": "2026-12-07",
+    "prompts": [
+      { "index": 1, "prompt": "Sample Unlimited Prompt A", "answers": [
+        { "text": "Sample Answer", "tier": "Plankton", "points": 10 }
+      ]},
+      { "index": 2, "prompt": "Sample Unlimited Prompt B", "answers": [
+        { "text": "Another", "tier": "Schooler", "points": 30 }
+      ]}
+    ]
+  },
+  "recentAnswers": [
+    { "date": "2026-12-07", "summary": "Fresh Unlimited dives added daily" }
+  ],
+  "content": {
+    "howToPlay": "<p>Krillion Unlimited works the same way as the Daily Dive — 7 prompts, 25 seconds each, rarity scoring. The difference is you can play as many dives as you want whenever you want.</p><p>Each Unlimited dive comes with a <strong>shareable six-digit ID</strong> so you can challenge friends to beat your exact game.</p>",
+    "rules": "<p>Unlimited dives use the same six-tier rarity system as the Daily Dive. All dives in Unlimited mode are pre-curated from themed packs and past Daily Dive content.</p>",
+    "modes": "<p>Unlimited is the practice mode. It doesn't affect your daily streak or percentile ranking — those are tied exclusively to the Daily Dive. You can also play any of the 8 Themed Packs which contain 60 curated dives each.</p>",
+    "tips": [
+      "Use Unlimited to warm up before the Daily Dive resets",
+      "Share your dive ID with friends for one-on-one challenges",
+      "Themed packs let you practice specific categories",
+      "Watch the timer — 25 seconds per prompt is the same"
+    ],
+    "faq": [
+      { "q": "What is Krillion Unlimited?", "a": "Unlimited mode lets you play as many 7-prompt Krillion dives as you want, any time, with shareable IDs." },
+      { "q": "Does Unlimited count for my streak?", "a": "No. Only the Daily Dive affects your streak. Unlimited is purely practice and fun." },
+      { "q": "How many Unlimited dives are there?", "a": "Over 750 curated dives across Unlimited mode and 8 themed packs." }
+    ]
+  }
+}

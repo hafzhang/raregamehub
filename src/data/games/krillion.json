@@ -1,0 +1,63 @@
+{
+  "slug": "krillion",
+  "name": "Krillion",
+  "officialUrl": "https://krillion.game",
+  "seo": {
+    "title": "Krillion Answer Today — Hints, Score & Rare Pick Guide",
+    "description": "Find today's Krillion Daily Dive answers for all 7 prompts with tier breakdowns. Learn the rarity scoring and get high-score tips."
+  },
+  "updatedAt": "2026-12-07T00:05:00+08:00",
+  "answers": {
+    "date": "2026-12-07",
+    "prompts": [
+      {
+        "index": 1,
+        "prompt": "Name a species of great ape",
+        "answers": [
+          { "text": "Bonobo", "tier": "One in a Krillion", "points": 100 },
+          { "text": "Gorilla", "tier": "Deep Cut", "points": 85 },
+          { "text": "Orangutan", "tier": "Rare", "points": 60 },
+          { "text": "Chimpanzee", "tier": "Schooler", "points": 30 },
+          { "text": "Gibbon", "tier": "Too Clever", "points": 15 },
+          { "text": "Monkey", "tier": "Plankton", "points": 10 }
+        ]
+      },
+      {
+        "index": 2,
+        "prompt": "Name an ocean trench",
+        "answers": [
+          { "text": "Mariana Trench", "tier": "One in a Krillion", "points": 100 },
+          { "text": "Kurile-Kamchatka Trench", "tier": "Deep Cut", "points": 85 },
+          { "text": "Puerto Rico Trench", "tier": "Rare", "points": 60 },
+          { "text": "Tonga Trench", "tier": "Schooler", "points": 30 },
+          { "text": "Java Trench", "tier": "Too Clever", "points": 15 },
+          { "text": "Mariana", "tier": "Plankton", "points": 10 }
+        ]
+      }
+    ]
+  },
+  "recentAnswers": [
+    { "date": "2026-12-07", "diveNumber": 1, "summary": "Great ape, ocean trench, cloud types..." },
+    { "date": "2026-12-06", "diveNumber": 0, "summary": "Country with Z, winter sport,..." }
+  ],
+  "content": {
+    "howToPlay": "<p>Krillion is a daily trivia game where every prompt has dozens of factually correct answers. You get <strong>7 prompts</strong> per day with <strong>25 seconds</strong> to type an answer for each. Rarer answers score more points; common ones stay near the surface.</p><p>Every player worldwide gets the <strong>same 7 prompts</strong> once per day, resetting at midnight New York time.</p>",
+    "rules": "<p>Krillion uses a <strong>six-tier ocean-depth rarity system</strong> to score every accepted answer:</p><ul><li>Plankton (10 pts) — the reflex answer</li><li>Too Clever (15 pts) — textbook trivia trap</li><li>Schooler (30 pts) — solid well-known answer</li><li>Rare (60 pts) — uncommon thoughtful pick</li><li>Deep Cut (85 pts) — obscure specialist answer</li><li>One in a Krillion (100 pts) — designated crown jewel</li></ul><p>Each point sinks you 10 metres — 100 points = 1,000 metres deep.</p>",
+    "modes": "<p><strong>Daily Dive</strong> — 7 brand-new prompts every day, identical for everyone worldwide, resets midnight New York.</p><p><strong>Unlimited</strong> — play as many 7-prompt games as you want with shareable six-digit IDs.</p><p><strong>Themed Packs</strong> — 8 curated packs (Geography, Movies & TV, Gaming, Food, Science, Music, Sports, Words) with 60 dives each.</p>",
+    "tips": [
+      "Type fast — 25 seconds goes quicker than it feels",
+      "Skip instead of guessing wrong — misses add zero depth but don't cost you",
+      "Think past the first word that pops into your head — there's a deeper answer",
+      "One daily hint per prompt is available — use it if you're stuck, it's free",
+      "After each prompt ends, study the tier breakdown to learn for tomorrow"
+    ],
+    "faq": [
+      { "q": "What is Krillion?", "a": "Krillion is a free daily trivia game that ranks answers by rarity using an ocean-depth system. Every prompt has dozens of correct answers and your score depends on how unusual your pick is." },
+      { "q": "Is Krillion free?", "a": "Yes. Krillion Daily Dive, Unlimited mode, and all themed packs are completely free to play with no sign-up required." },
+      { "q": "How many prompts per day?", "a": "Every Daily Dive has exactly 7 prompts, identical for all players worldwide." },
+      { "q": "When does Krillion reset?", "a": "The Daily Dive resets at midnight New York time (approximately 05:00 UTC). Everyone gets a fresh set of 7 prompts." },
+      { "q": "How is the rarity score calculated?", "a": "Every accepted answer belongs to one of six tiers based on how many players picked it. The One in a Krillion gem for each prompt is worth 100 points (1,000m depth)." },
+      { "q": "Can I play old Krillion dives?", "a": "Yes. The Unlimited mode contains hundreds of past dives including themed packs, each with its own shareable six-digit ID." }
+    ]
+  }
+}
