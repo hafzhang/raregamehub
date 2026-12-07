@@ -4,7 +4,16 @@ on:
   schedule:
     # 北京时间 13:05 = UTC 05:05，在纽约午夜收盘后 5 分钟
     - cron: "5 5 * * *"
-  workflow_dispatch:  # Manual trigger from GitHub Actions tab
+  workflow_dispatch:  # 支持在 Actions 页面手动触发
+
+# 允许 bot 把抓到的数据 commit 回仓库（否则 push 会被拒绝）
+permissions:
+  contents: write
+
+# 防止两次运行重叠写文件
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
 
 jobs:
   scrape:
@@ -19,7 +28,7 @@ jobs:
           cache: "pip"
 
       - name: Install Python deps
-        run: pip install httpx beautifulsoup4
+        run: pip install -r scripts/requirements.txt
 
       - name: Run spider
         id: spider
@@ -44,11 +53,11 @@ jobs:
 
       - name: Verify answers in HTML
         run: |
-          # 检查 krillion-answers 页面里确实有答案文本（产品方案硬约束）
+          # 硬约束：答案必须出现在静态 HTML 源码里
           if grep -q "One in a Krillion" dist/krillion-answers/index.html; then
-            echo "✅ Answers verified in HTML source"
+            echo "Answers verified in HTML source"
           else
-            echo "❌ Answers NOT found in HTML — site may render with JS"
+            echo "Answers NOT found in HTML - site may render with JS"
             exit 1
           fi
 
@@ -56,12 +65,14 @@ jobs:
         run: |
           git config user.name "RareGameHub Bot"
           git config user.email "bot@raregamehub.com"
-          git add src/data/ scripts/errors.json -A
+          git add -A src scripts
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "📅 Daily update: $(date -u +%Y-%m-%d)"
+            git commit -m "Daily update: $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main
             git push
+          fi
 
       - name: Notify on failure
         if: failure()
@@ -71,5 +82,5 @@ jobs:
           if [ -n "$WEBHOOK" ]; then
             curl -X POST "$WEBHOOK" \
               -H 'Content-Type: application/json' \
-              -d '{"msgtype":"text","text":{"content":"🚨 RareGameHub 失败！Actions: ${{ github.run_url }}"}}'
+              -d '{"msgtype":"text","text":{"content":"RareGameHub daily update failed. Actions: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"}}'
           fi
