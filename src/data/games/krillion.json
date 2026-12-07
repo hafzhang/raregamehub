@@ -1,96 +1,33 @@
 {
   "slug": "krillion",
   "name": "Krillion",
-  "officialUrl": "https://krillion.game",
+  "officialUrl": "https://krillion.io",
   "seo": {
-    "title": "Krillion Answer Today — Hints, Score & Rare Pick Guide",
-    "description": "Find today's Krillion Daily Dive answers for all 7 prompts with tier breakdowns. Learn the rarity scoring and get high-score tips."
+    "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
+    "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-07T13:05:00+08:00",
+  "updatedAt": "2026-12-07T13:07:00+08:00",
   "answers": {
+    "status": "prompt_only",
+    "dive_no": 145,
+    "prompt_date": "2026-12-07",
+    "published_date": null,
     "date": "2026-12-07",
+    "diveNumber": 145,
+    "sourceUrl": "https://krillion.run/answers/dive-145/",
+    "confirmed_prompts": 0,
     "prompts": [
-      {
-        "index": 1,
-        "prompt": "Name a species of great ape",
-        "answers": [
-          { "text": "Bonobo", "tier": "One in a Krillion", "points": 100 },
-          { "text": "Orangutan", "tier": "Deep Cut", "points": 85 },
-          { "text": "Chimpanzee", "tier": "Rare", "points": 60 },
-          { "text": "Gorilla", "tier": "Schooler", "points": 30 }
-        ]
-      },
-      {
-        "index": 2,
-        "prompt": "Name an ocean trench",
-        "answers": [
-          { "text": "Sunda Trench", "tier": "One in a Krillion", "points": 100 },
-          { "text": "Kurile-Kamchatka Trench", "tier": "Deep Cut", "points": 85 },
-          { "text": "Puerto Rico Trench", "tier": "Rare", "points": 60 },
-          { "text": "Tonga Trench", "tier": "Schooler", "points": 30 },
-          { "text": "Mariana Trench", "tier": "Plankton", "points": 10 }
-        ]
-      },
-      {
-        "index": 3,
-        "prompt": "Name a type of cloud",
-        "answers": [
-          { "text": "Lenticularis", "tier": "One in a Krillion", "points": 100 },
-          { "text": "Altocumulus", "tier": "Deep Cut", "points": 85 },
-          { "text": "Nimbostratus", "tier": "Rare", "points": 60 },
-          { "text": "Cirrus", "tier": "Schooler", "points": 30 },
-          { "text": "Cumulus", "tier": "Plankton", "points": 10 }
-        ]
-      },
-      {
-        "index": 4,
-        "prompt": "Name a winter sport",
-        "answers": [
-          { "text": "Skeleton", "tier": "One in a Krillion", "points": 100 },
-          { "text": "Biathlon", "tier": "Deep Cut", "points": 85 },
-          { "text": "Curling", "tier": "Rare", "points": 60 },
-          { "text": "Snowboarding", "tier": "Schooler", "points": 30 },
-          { "text": "Skiing", "tier": "Plankton", "points": 10 }
-        ]
-      },
-      {
-        "index": 5,
-        "prompt": "Name a type of pasta",
-        "answers": [
-          { "text": "Strozzapreti", "tier": "One in a Krillion", "points": 100 },
-          { "text": "Pappardelle", "tier": "Deep Cut", "points": 85 },
-          { "text": "Farfalle", "tier": "Rare", "points": 60 },
-          { "text": "Penne", "tier": "Schooler", "points": 30 },
-          { "text": "Spaghetti", "tier": "Plankton", "points": 10 }
-        ]
-      },
-      {
-        "index": 6,
-        "prompt": "Name a string instrument",
-        "answers": [
-          { "text": "Theorbo", "tier": "One in a Krillion", "points": 100 },
-          { "text": "Harpsichord", "tier": "Deep Cut", "points": 85 },
-          { "text": "Cello", "tier": "Rare", "points": 60 },
-          { "text": "Violin", "tier": "Schooler", "points": 30 },
-          { "text": "Guitar", "tier": "Plankton", "points": 10 }
-        ]
-      },
-      {
-        "index": 7,
-        "prompt": "Name a gemstone",
-        "answers": [
-          { "text": "Painite", "tier": "One in a Krillion", "points": 100 },
-          { "text": "Tanzanite", "tier": "Deep Cut", "points": 85 },
-          { "text": "Topaz", "tier": "Rare", "points": 60 },
-          { "text": "Ruby", "tier": "Schooler", "points": 30 },
-          { "text": "Diamond", "tier": "Plankton", "points": 10 }
-        ]
-      }
+      { "index": 1, "prompt": "Name something that comes in pairs", "answers": [] },
+      { "index": 2, "prompt": "Name a TV show that has a movie based on it", "answers": [] },
+      { "index": 3, "prompt": "Name a city in China or Russia (towns count too)", "answers": [] },
+      { "index": 4, "prompt": "Name a procedure you can get at the dentist", "answers": [] },
+      { "index": 5, "prompt": "Name a brand of headphones or earbuds", "answers": [] },
+      { "index": 6, "prompt": "Name an area of law a lawyer can specialize in", "answers": [] },
+      { "index": 7, "prompt": "Name an app with at least 100,000 ratings on the App Store (in any country)", "answers": [] }
     ]
   },
   "recentAnswers": [
-    { "date": "2026-12-07", "diveNumber": 1, "summary": "Great ape, ocean trench, cloud types, winter sport, pasta, string instrument, gemstone" },
-    { "date": "2026-12-06", "diveNumber": 0, "summary": "Country with Z, winter sport, pasta shapes and more" }
+    { "date": "2026-12-07", "diveNumber": 145 }
   ],
   "content": {
     "howToPlay": "<p>Krillion is a daily trivia game where every prompt has dozens of factually correct answers. You get <strong>7 prompts</strong> per day with <strong>25 seconds</strong> to type an answer for each. Rarer answers score more points; common ones stay near the surface.</p><p>Every player worldwide gets the <strong>same 7 prompts</strong> once per day, resetting at midnight New York time.</p>",
@@ -107,9 +44,9 @@
       { "q": "What is Krillion?", "a": "Krillion is a free daily trivia game that ranks answers by rarity using an ocean-depth system. Every prompt has dozens of correct answers and your score depends on how unusual your pick is." },
       { "q": "Is Krillion free?", "a": "Yes. Krillion Daily Dive, Unlimited mode, and all themed packs are completely free to play with no sign-up required." },
       { "q": "How many prompts per day?", "a": "Every Daily Dive has exactly 7 prompts, identical for all players worldwide." },
-      { "q": "When does Krillion reset?", "a": "The Daily Dive resets at midnight New York time (approximately 05:00 UTC). Everyone gets a fresh set of 7 prompts." },
+      { "q": "When does Krillion reset?", "a": "The Daily Dive resets at midnight New York time (05:00 UTC in winter, 04:00 UTC in summer). Everyone gets a fresh set of 7 prompts." },
       { "q": "How is the rarity score calculated?", "a": "Every accepted answer belongs to one of six tiers based on how many players picked it. The One in a Krillion gem for each prompt is worth 100 points (1,000m depth)." },
-      { "q": "Can I play old Krillion dives?", "a": "Yes. The Unlimited mode contains hundreds of past dives including themed packs, each with its own shareable six-digit ID." }
+      { "q": "Where do the answers on this page come from?", "a": "Prompts come from the public daily feed. Confirmed tier lists are added once the board closes and results are published; picks are re-described in our own words." }
     ]
   }
 }

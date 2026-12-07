@@ -1,0 +1,109 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import history from '../../../data/krillion-history.json';
+
+const dives = (history?.dives || []).filter((d: any) => d.status === 'published');
+const hasData = dives.length > 0;
+
+// 按月份分组
+const byMonth = new Map<string, any[]>();
+for (const d of dives) {
+  const key = (d.prompt_date || 'unknown').slice(0, 7);
+  if (!byMonth.has(key)) byMonth.set(key, []);
+  byMonth.get(key)!.push(d);
+}
+const months = [...byMonth.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+
+const monthLabel = (key: string) => {
+  if (key === 'unknown') return 'Undated';
+  const [y, m] = key.split('-');
+  return new Date(Number(y), Number(m) - 1, 1).toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+};
+
+const tierClass: Record<string, string> = {
+  'Plankton': 'tier-plankton',
+  'Too Clever': 'tier-too-clever',
+  'Schooler': 'tier-schooler',
+  'Rare': 'tier-rare',
+  'Deep Cut': 'tier-deep-cut',
+  'One in a Krillion': 'tier-one-in-a-krillion',
+};
+
+function groupByTier(list: any[]) {
+  const order = ['One in a Krillion', 'Deep Cut', 'Rare', 'Schooler', 'Too Clever', 'Plankton'];
+  const map = new Map<string, any[]>();
+  for (const a of list) {
+    if (!map.has(a.tier)) map.set(a.tier, []);
+    map.get(a.tier)!.push(a);
+  }
+  return [...map.entries()].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]));
+}
+---
+<Base
+  title="Krillion Past Answers — Published Dive Archive"
+  description="Every published Krillion dive tier list, grouped by month. Look up past prompts and their confirmed rare answers."
+  noindex={!hasData}
+  structured={{
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Krillion Past Answers',
+    url: Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.href,
+  }}
+>
+  <Breadcrumb items={[
+    { label: 'Home', href: '/' },
+    { label: 'Archive', href: '/archive/' },
+    { label: 'Krillion' },
+  ]} />
+
+  <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3">Krillion Past Answers</h1>
+  <p class="text-gray-600 mb-8">
+    Published dive results, grouped by month. Each dive lists all seven prompts with their
+    confirmed rarity tiers, so you can study what scored deep before today.
+  </p>
+
+  {hasData ? (
+    <div class="space-y-10">
+      {months.map(([key, list]) => (
+        <section>
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">{monthLabel(key)}</h2>
+          <div class="space-y-3">
+            {list.map((d) => (
+              <details class="border border-gray-200 rounded-lg bg-white p-4">
+                <summary class="font-semibold text-gray-800">
+                  Dive #{d.dive_no}
+                  {d.prompt_date ? ` — ${d.prompt_date}` : ''}
+                </summary>
+                <ol class="mt-4 space-y-4">
+                  {(d.prompts || []).map((p: any) => (
+                    <li>
+                      <p class="font-medium text-gray-900">{p.index}. {p.prompt}</p>
+                      <div class="mt-1 space-y-1 text-sm">
+                        {groupByTier(p.answers || []).map(([tier, arr]) => (
+                          <p>
+                            <span class={`font-semibold ${tierClass[tier] || 'text-gray-700'}`}>{tier}</span>
+                            <span class="text-gray-400"> · </span>
+                            <span class="text-gray-700">{arr.map((a: any) => a.text).join(', ')}</span>
+                          </p>
+                        ))}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  ) : (
+    <div class="border border-gray-200 rounded-lg bg-white p-6">
+      <p class="text-gray-600">
+        The archive fills as dive results are published — usually a few days after each board closes.
+        Today's prompts are on the
+        <a href="/krillion-answers/" class="text-brand-600 hover:underline">Krillion answers page</a>.
+      </p>
+    </div>
+  )}
+</Base>

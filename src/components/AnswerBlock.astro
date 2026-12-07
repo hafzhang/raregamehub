@@ -4,13 +4,16 @@ interface Props {
 }
 
 const { game } = Astro.props;
-const answers = game?.answers?.prompts || [];
+const answers = game?.answers || {};
+const prompts = answers.prompts || [];
+
+const total = prompts.length;
+const confirmed = answers.confirmed_prompts ?? prompts.filter((p: any) => (p.answers || []).length > 0).length;
 
 const updatedStr = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Shanghai',
-  year: 'numeric', month: 'short', day: '2-digit',
   hour: '2-digit', minute: '2-digit', hour12: false,
-}).format(new Date(game.updatedAt)).replace(',', '') + ' (UTC+8)';
+}).format(new Date(game.updatedAt));
 
 const tierClass: Record<string, string> = {
   'Plankton': 'tier-plankton',
@@ -19,60 +22,57 @@ const tierClass: Record<string, string> = {
   'Rare': 'tier-rare',
   'Deep Cut': 'tier-deep-cut',
   'One in a Krillion': 'tier-one-in-a-krillion',
+  'One in an Undrillion': 'tier-one-in-a-krillion',
+  'Mythic': 'tier-one-in-a-krillion',
+  'Legendary': 'tier-deep-cut',
+  'Uncommon': 'tier-schooler',
+  'Basic': 'tier-plankton',
 };
 
-function groupBy(arr: any[], key: string): [string, any[]][] {
-  const map = new Map<string, any[]>();
-  arr.forEach(item => {
-    const k = item[key];
-    if (!map.has(k)) map.set(k, []);
-    map.get(k)!.push(item);
-  });
-  // 按 tier 顺序排序：One in a Krillion 最先显示
-  const tierOrder = ['One in a Krillion', 'Deep Cut', 'Rare', 'Schooler', 'Too Clever', 'Plankton', 'Mythic', 'Legendary', 'Uncommon', 'Basic'];
-  return Array.from(map.entries()).sort((a, b) => {
-    const ai = tierOrder.indexOf(a[0]);
-    const bi = tierOrder.indexOf(b[0]);
-    if (ai === -1 && bi === -1) return a[0].localeCompare(b[0]);
-    if (ai === -1) return 1;
-    if (bi === -1) return -1;
-    return ai - bi;
-  });
+// 每个 prompt 只展示得分最高的 3 个已确认候选
+function topPicks(list: any[]) {
+  return [...list]
+    .sort((a, b) => (b.points ?? b.depth ?? 0) - (a.points ?? a.depth ?? 0))
+    .slice(0, 3);
 }
 ---
 <section class="bg-gradient-to-br from-brand-50 to-white border border-brand-600 rounded-xl p-6 mb-8">
-  <div class="flex items-center justify-between mb-4">
+  <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
     <h2 class="text-xl font-bold text-gray-900">Today's {game.name} Answers</h2>
-    <span class="text-xs text-gray-500">Updated: {updatedStr}</span>
+    <span class="text-xs text-gray-500">Updated {updatedStr} (UTC+8)</span>
   </div>
+  <p class="text-sm text-gray-600 mb-5">
+    Confirmed answers: <strong>{confirmed}/{total}</strong> prompts
+    {answers.status === 'published' ? '· full tier list published' : '· more added as results are verified'}
+  </p>
 
-  {answers.length > 0 ? (
-    <div class="space-y-4">
-      {answers.map((prompt: any) => (
-        <details class="border border-gray-200 rounded-lg bg-white p-4" open>
-          <summary class="font-semibold text-gray-800">
-            Prompt {prompt.index}: {prompt.prompt}
-          </summary>
-          <div class="mt-4 space-y-3">
-            {prompt.answers && prompt.answers.length > 0 ? (
-              groupBy(prompt.answers, 'tier').map(([tier, list]) => (
-                <div>
-                  <h4 class={`text-sm font-semibold ${tierClass[tier] || 'text-gray-700'}`}>
-                    {tier} ({list[0].points || list[0].depth} {list[0].points ? 'pts' : 'blocks'})
-                  </h4>
-                  <p class="text-gray-700 mt-1">
-                    {list.map((a: any) => a.text).join(' · ')}
-                  </p>
-                </div>
-              ))
-            ) : (
-              <p class="text-gray-500 italic">Answers coming soon.</p>
-            )}
-          </div>
-        </details>
-      ))}
-    </div>
-  ) : (
-    <p class="text-gray-500 italic">Loading today's answers...</p>
+  <ol class="space-y-4">
+    {prompts.map((p: any) => (
+      <li class="border border-gray-200 rounded-lg bg-white p-4">
+        <p class="font-semibold text-gray-900 leading-snug">
+          {p.index}. {p.prompt}
+        </p>
+        {(p.answers || []).length > 0 ? (
+          <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+            {topPicks(p.answers).map((a: any) => (
+              <li class="flex items-center gap-1.5">
+                <span class={`font-semibold ${tierClass[a.tier] || 'text-gray-700'}`}>{a.text}</span>
+                <span class="text-xs text-gray-400">{a.tier}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="mt-2 text-sm text-gray-400">Awaiting confirmed picks for this prompt.</p>
+        )}
+      </li>
+    ))}
+  </ol>
+
+  {answers.status !== 'published' && (
+    <p class="mt-4 text-xs text-gray-500">
+      Prompts come from the public daily feed. Confirmed tiers are added once results are
+      published, then expanded in the
+      <a href="/archive/krillion/" class="text-brand-600 hover:underline">past-dive archive</a>.
+    </p>
   )}
 </section>

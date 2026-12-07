@@ -7,14 +7,25 @@ import path from 'node:path';
 // 全站唯一域名来源：以后换域名只改这一处
 export const SITE = 'https://raregamehub.vercel.app';
 
-// 暂不进 sitemap 的页面（内容还没攒够，避免薄页被重点抓取）
-const SITEMAP_EXCLUDE = new Set(['/archive/']);
+// 归档页只有在真的积累了已公布 dive 后才进 sitemap，避免薄页
+function archivePagesToExclude() {
+  try {
+    const hist = JSON.parse(
+      fs.readFileSync(path.join(process.cwd(), 'src/data/krillion-history.json'), 'utf8')
+    );
+    const hasData = (hist.dives || []).some((d) => d.status === 'published');
+    return new Set(hasData ? [] : ['/archive/', '/archive/krillion/']);
+  } catch {
+    return new Set(['/archive/', '/archive/krillion/']);
+  }
+}
 
 function sitemapWithLastmod() {
   return {
     name: 'sitemap-with-lastmod',
     hooks: {
       'astro:build:done': ({ pages, dir, logger }) => {
+        const excluded = archivePagesToExclude();
         const lastmod = new Date().toISOString();
         const urls = [...new Set(
           pages.map((page) => {
@@ -22,7 +33,7 @@ function sitemapWithLastmod() {
             return p.endsWith('/') ? p : `${p}/`;
           })
         )]
-          .filter((p) => !SITEMAP_EXCLUDE.has(p))
+          .filter((p) => !excluded.has(p))
           .sort();
 
         const body = urls

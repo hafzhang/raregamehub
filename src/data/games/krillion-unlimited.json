@@ -8,6 +8,11 @@
   },
   "updatedAt": "2026-12-07T13:05:00+08:00",
   "answers": {
+    "status": "published",
+    "dive_no": 0,
+    "prompt_date": "2026-12-07",
+    "published_date": "2026-12-07",
+    "confirmed_prompts": 7,
     "date": "2026-12-07",
     "prompts": [
       { "index": 1, "prompt": "Name a type of tree", "answers": [

@@ -1,13 +1,19 @@
 """
-Krillion 爬虫：从 krillion.run 抓取最新 Dive 答案。
-步骤：
-1. 访问 krillion.run 首页 → 提取最新 Dive 编号
-2. 访问 /answers/dive-{n}/ → 解析 7 个 prompt + tier
-3. 对比旧 JSON → 只更新 answers / updatedAt / recentAnswers
+Krillion 抓取器（合规版）
+
+数据来源：krillion.run 的公开 HTML 页面。
+不访问 /api/，不自动提交答案——krillion.io 的 robots.txt 明确 Disallow: /api/。
+
+产出两种数据：
+1. 今日 dive 的 prompt（以及第三方已公布的 tier 表，若已发布）
+2. 最近 N 期已 published 的完整 tier 表（回扫层，用于归档页）
+
+结构变更检测：选择器集中在本文件顶部 CONFIG；prompt 数量、页面字节数、
+正文长度任一越界都抛 StructureChanged，由上层告警，不重试、不覆盖旧数据。
 """
-import sys
 import re
 import json
+import time
 import random
 import httpx
 from bs4 import BeautifulSoup
@@ -19,9 +25,24 @@ PROJECT_ROOT = SCRIPTS_DIR.parent
 DATA_DIR = PROJECT_ROOT / "src" / "data" / "games"
 
 BASE_URL = "https://krillion.run"
+
+# ── 页面结构配置（源站改版时改这里）──────────────────────────
+CONFIG = {
+    "list_url": f"{BASE_URL}/answers/today/",
+    "home_url": f"{BASE_URL}/",
+    "dive_url": f"{BASE_URL}/answers/dive-{{n}}/",
+    "expected_prompt_count": 7,
+    "min_page_bytes": 5000,
+    "min_body_text_chars": 800,
+    "prompt_list_selector": "ol",
+    "lookback_dives": 15,
+    "request_interval_seconds": 2.0,
+}
+
 USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15",
+    "Mozilla/5.0 (X11; Linux x86_64; rv:125.0) Gecko/20100101 Firefox/125.0",
 ]
 
 TIER_KEYS = {
@@ -33,172 +54,220 @@ TIER_KEYS = {
     "plankton": "Plankton",
 }
 
+MONTHS = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+    "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+
+
+def parse_prompt_date(html: str) -> str | None:
+    """从 h1 里提取 '7 Dec 2026' 形式的日期，返回 ISO 日期。"""
+    soup = BeautifulSoup(html, "html.parser")
+    h1 = soup.find("h1")
+    if not h1:
+        return None
+    m = re.search(r"(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{4})",
+                  h1.get_text(" ", strip=True), re.I)
+    if not m:
+        return None
+    day, mon, year = int(m.group(1)), MONTHS[m.group(2)[:3].lower()], int(m.group(3))
+    return f"{year}-{mon:02d}-{day:02d}"
+
+
+class StructureChanged(Exception):
+    """页面结构与预期不符——需要人工检查，不能当成"今天没数据"。"""
+
+
 def _client():
     return httpx.Client(
-        headers={"User-Agent": random.choice(USER_AGENTS)},
+        headers={
+            "User-Agent": random.choice(USER_AGENTS),
+            "Accept": "text/html,application/xhtml+xml",
+            "Accept-Language": "en-US,en;q=0.9",
+        },
         timeout=httpx.Timeout(30, connect=10),
         follow_redirects=True,
     )
 
+
+def _get(client, url: str) -> str:
+    resp = client.get(url)
+    resp.raise_for_status()
+    if len(resp.text) < CONFIG["min_page_bytes"]:
+        raise StructureChanged(f"{url} only {len(resp.text)} bytes (< {CONFIG['min_page_bytes']})")
+    return resp.text
+
+
 def _find_latest_dive_number(html: str) -> int | None:
     soup = BeautifulSoup(html, "html.parser")
-    dive_links = soup.find_all("a", href=re.compile(r"/answers/dive-(\d+)/"))
     numbers = []
-    for a in dive_links:
+    for a in soup.find_all("a", href=re.compile(r"/answers/dive-(\d+)/")):
         m = re.search(r"dive-(\d+)", a["href"])
         if m:
             numbers.append(int(m.group(1)))
     return max(numbers) if numbers else None
 
-def _parse_dive_page(html: str) -> list[dict]:
-    """返回 7 个 prompt 的数据。"""
+
+def _parse_with_answers(html: str) -> list[dict] | None:
+    """旧版结构：h3 = prompt，h4 = tier，答案在紧随其后的列表里。"""
     soup = BeautifulSoup(html, "html.parser")
+    h3s = soup.find_all("h3")
+    if not h3s:
+        return None
+
     prompts = []
+    for idx, h3 in enumerate(h3s):
+        prompt_text = re.sub(r"^\d+\.\s*", "", h3.get_text().strip())
+        prompt_data = {"index": idx + 1, "prompt": prompt_text, "answers": []}
 
-    # krillion.run 的结构：<h3>1. Name an animal...</h3>
-    prompt_sections = soup.find_all("h3")
-
-    for idx, h3 in enumerate(prompt_sections):
-        prompt_text = h3.get_text().strip()
-        prompt_text = re.sub(r"^\d+\.\s*", "", prompt_text)
-
-        prompt_data = {
-            "index": idx + 1,
-            "prompt": prompt_text,
-            "answers": [],
-        }
-
-        # 找到这个 h3 到下一个 h3 之间的所有内容
-        next_el = h3.find_next_sibling()
-        current_tier = None
-        current_points = 0
-
-        while next_el and next_el.name != "h3":
-            # h4 是 tier 标题
-            if next_el.name == "h4":
-                tier_text = next_el.get_text().strip().lower()
+        current_tier, current_points = None, 0
+        el = h3.find_next_sibling()
+        while el and el.name != "h3":
+            if el.name == "h4":
+                tier_text = el.get_text().strip().lower()
                 for key, name in TIER_KEYS.items():
                     if key in tier_text:
                         current_tier = name
-                        pts_match = re.search(r"\((\d+)\)", next_el.get_text())
-                        current_points = int(pts_match.group(1)) if pts_match else 0
+                        m = re.search(r"\((\d+)\)", el.get_text())
+                        current_points = int(m.group(1)) if m else 0
                         break
-            elif current_tier and next_el.name in ("ul", "p", "div", "li"):
-                # 收集答案
-                text = next_el.get_text().strip()
+            elif current_tier and el.name in ("ul", "p", "div", "li"):
+                text = el.get_text().strip()
                 if text and len(text) < 200:
-                    # 按分隔符拆分
-                    parts = re.split(r"[·,\n]+", text)
-                    for part in parts:
+                    for part in re.split(r"[·,\n]+", text):
                         ans = part.strip().rstrip(".")
-                        # 跳过解释性文字（太长的不是答案）
-                        if ans and 1 < len(ans) < 60 and not ans.startswith("The ") and not ans.startswith("This "):
-                            # 如果这个 tier 下已经有同样的答案，跳过
-                            existing_texts = [a["text"].lower() for a in prompt_data["answers"]]
-                            if ans.lower() not in existing_texts:
+                        if ans and 1 < len(ans) < 60 and not ans.startswith(("The ", "This ")):
+                            seen = [a["text"].lower() for a in prompt_data["answers"]]
+                            if ans.lower() not in seen:
                                 prompt_data["answers"].append({
-                                    "text": ans,
-                                    "tier": current_tier,
-                                    "points": current_points,
+                                    "text": ans, "tier": current_tier, "points": current_points,
                                 })
-
-            next_el = next_el.find_next_sibling()
-
+            el = el.find_next_sibling()
         prompts.append(prompt_data)
 
-    # 旧结构（h3 存在且带答案）直接返回
-    if prompts:
-        return prompts
+    return prompts if any(p["answers"] for p in prompts) else None
 
-    # 新结构（2026-12 起）：只有 7 个 prompt，答案要等 6~10 天后才发布
-    # prompt 列表在页面第一个 <ol> 里，每项一个 <li><span>...
-    for ol in soup.find_all("ol"):
+
+def _parse_prompts_only(html: str) -> list[dict] | None:
+    """新版结构：7 个 prompt 在一个 <ol> 里，答案尚未公布。"""
+    soup = BeautifulSoup(html, "html.parser")
+    expected = CONFIG["expected_prompt_count"]
+
+    for ol in soup.find_all(CONFIG["prompt_list_selector"]):
         lis = ol.find_all("li", recursive=False)
-        if len(lis) == 7:
-            out = []
-            for i, li in enumerate(lis, 1):
-                span = li.find("span")
-                text = (span or li).get_text(" ", strip=True)
-                text = re.sub(r"\s+\d+$", "", text).strip()  # 去掉末尾引用编号
-                out.append({"index": i, "prompt": text, "answers": []})
-            return out
+        if len(lis) != expected:
+            continue
+        out = []
+        for i, li in enumerate(lis, 1):
+            span = li.find("span")
+            text = (span or li).get_text(" ", strip=True)
+            text = re.sub(r"\s+\d+$", "", text).strip()
+            if not text:
+                return None
+            out.append({"index": i, "prompt": text, "answers": []})
+        return out
+    return None
 
-    return prompts
+
+def parse_dive(html: str) -> tuple[list[dict], str]:
+    """返回 (prompts, status)，status ∈ published / prompt_only。"""
+    soup = BeautifulSoup(html, "html.parser")
+    body_text = soup.get_text(" ", strip=True)
+    if len(body_text) < CONFIG["min_body_text_chars"]:
+        raise StructureChanged(f"body text only {len(body_text)} chars — page layout changed")
+
+    published = _parse_with_answers(html)
+    if published:
+        if len(published) != CONFIG["expected_prompt_count"]:
+            raise StructureChanged(f"published dive has {len(published)} prompts, expected {CONFIG['expected_prompt_count']}")
+        return published, "published"
+
+    prompts_only = _parse_prompts_only(html)
+    if not prompts_only:
+        raise StructureChanged("no prompt list matched on page — selectors need update")
+    return prompts_only, "prompt_only"
+
+
+def _read_json(path: Path) -> dict | None:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
 
 def fetch_today() -> dict:
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
+
     client = _client()
+    try:
+        latest = _find_latest_dive_number(_get(client, CONFIG["home_url"]))
+        if not latest:
+            raise StructureChanged("latest dive number not found on home page")
 
-    # Step 1: 找最新 Dive 编号
-    resp = client.get(BASE_URL)
-    resp.raise_for_status()
-    latest_num = _find_latest_dive_number(resp.text)
-    if not latest_num:
-        raise ValueError(f"Could not find latest dive number on {BASE_URL}")
+        dive_url = CONFIG["dive_url"].format(n=latest)
+        prompts, status = parse_dive(_get(client, dive_url))
+    finally:
+        client.close()
 
-    # Step 2: 抓 Dive 详情页
-    dive_url = f"{BASE_URL}/answers/dive-{latest_num}/"
-    resp2 = client.get(dive_url)
-    resp2.raise_for_status()
-    prompts = _parse_dive_page(resp2.text)
-    if not prompts:
-        raise ValueError(f"No prompts parsed from {dive_url}")
+    game = _read_json(DATA_DIR / "krillion.json")
+    if game is None:
+        raise FileNotFoundError("krillion.json is missing — seed it before running the spider")
 
-    # krillion.run 从 2026-12 起，新 dive 只公布 prompt，答案要 6~10 天后才发布
-    answers_pending = all(not p["answers"] for p in prompts)
+    confirmed = sum(1 for p in prompts if p["answers"])
+    game["answers"] = {
+        "status": status,
+        "dive_no": latest,
+        "prompt_date": today,
+        "published_date": today if status == "published" else None,
+        "date": today,
+        "diveNumber": latest,
+        "sourceUrl": dive_url,
+        "confirmed_prompts": confirmed,
+        "prompts": prompts,
+    }
+    game["updatedAt"] = now_iso
 
-    client.close()
-
-    # Step 3: 更新旧 JSON（保留静态内容）
-    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    old_path = DATA_DIR / "krillion.json"
-
-    if old_path.exists():
-        with open(old_path, "r", encoding="utf-8") as f:
-            game = json.load(f)
-        game["answers"] = {
-            "date": today_str,
-            "diveNumber": latest_num,
-            "sourceUrl": dive_url,
-            "pending": answers_pending,
-            "prompts": prompts,
-        }
-        game["updatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
-
-        # 更新 recentAnswers
-        recent = game.get("recentAnswers", [])
-        recent.append({"date": today_str, "diveNumber": latest_num})
-        game["recentAnswers"] = recent[-7:]
-    else:
-        # 首次运行的骨架（含爬虫抓来的答案）
-        game = {
-            "slug": "krillion",
-            "name": "Krillion",
-            "officialUrl": "https://krillion.game",
-            "seo": {
-                "title": "Krillion Answer Today — Hints, Score & Rare Pick Guide",
-                "description": "Find today's Krillion Daily Dive answers for all 7 prompts with tier breakdowns."
-            },
-            "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00"),
-            "answers": {
-                "date": today_str,
-                "diveNumber": latest_num,
-                "sourceUrl": dive_url,
-                "pending": answers_pending,
-                "prompts": prompts,
-            },
-            "recentAnswers": [{"date": today_str, "diveNumber": latest_num}],
-            "content": {
-                "howToPlay": "<p>First-run placeholder. Manual fill needed.</p>",
-                "rules": "<p>Placeholder.</p>",
-                "modes": "<p>Placeholder.</p>",
-                "tips": ["Fill after first run"],
-                "faq": [{"q": "TO BE FILLED", "a": "TO BE FILLED"}],
-            },
-        }
-
+    recent = game.get("recentAnswers", [])
+    recent.append({"date": today, "diveNumber": latest})
+    game["recentAnswers"] = recent[-7:]
     return game
 
-if __name__ == "__main__":
-    data = fetch_today()
-    status = "pending" if data["answers"].get("pending") else "answers published"
-    print(f"Krillion: Dive #{data['answers']['diveNumber']}, {len(data['answers']['prompts'])} prompts ({status})")
+
+def fetch_history() -> list[dict]:
+    """回扫最近 N 期，返回已 published 的完整 tier 表。"""
+    client = _client()
+    out = []
+    structure_errors = []
+    try:
+        latest = _find_latest_dive_number(_get(client, CONFIG["home_url"]))
+        if not latest:
+            raise StructureChanged("latest dive number not found on home page")
+
+        for n in range(latest, max(0, latest - CONFIG["lookback_dives"]), -1):
+            url = CONFIG["dive_url"].format(n=n)
+            try:
+                html = _get(client, url)
+                prompts, status = parse_dive(html)
+            except StructureChanged as e:
+                structure_errors.append(str(e))
+                time.sleep(CONFIG["request_interval_seconds"])
+                continue
+            except Exception:
+                time.sleep(CONFIG["request_interval_seconds"])
+                continue
+
+            if status == "published":
+                out.append({
+                    "dive_no": n,
+                    "status": "published",
+                    "prompt_date": parse_prompt_date(html),
+                    "sourceUrl": url,
+                    "prompts": prompts,
+                })
+            time.sleep(CONFIG["request_interval_seconds"])
+    finally:
+        client.close()
+
+    if structure_errors and not out:
+        raise StructureChanged(
+            f"all {len(structure_errors)} scanned dives failed structure check: {structure_errors[0]}"
+        )
+    return out

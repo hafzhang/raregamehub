@@ -1,101 +1,137 @@
 """
-主调度器：依次抓所有游戏，一个失败不影响其他。
-GitHub Actions 每天 05:00 UTC 触发。
+主调度器
+
+规则：
+- 解析/结构错误（StructureChanged）直接失败，不重试。
+- 网络超时、5xx 才重试，最多 2 次，间隔 30 秒。
+- 失败不覆盖旧数据：先写 .tmp，校验通过才替换正式 JSON。
 """
 import sys
 import json
-import random
+import time
 import importlib
+import httpx
 from datetime import datetime, timezone
 from pathlib import Path
 
 SCRIPTS_DIR = Path(__file__).parent
 PROJECT_ROOT = SCRIPTS_DIR.parent
 DATA_DIR = PROJECT_ROOT / "src" / "data" / "games"
+HISTORY_PATH = PROJECT_ROOT / "src" / "data" / "krillion-history.json"
 
-USER_AGENTS = [
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15",
-    "Mozilla/5.0 (X11; Linux x86_64; rv:125.0) Gecko/20100101 Firefox/125.0",
-]
+SLUGS = ["krillion", "krillion-unlimited", "minellion", "undrillion", "fortkrillion"]
 
-def write_json(path: Path, data: dict):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+NETWORK_ERRORS = (
+    httpx.TimeoutException,
+    httpx.ConnectError,
+    httpx.ReadError,
+    httpx.RemoteProtocolError,
+)
 
-def load_json(path: Path) -> dict | None:
-    if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
-    return None
 
-def run_spider(slug: str) -> dict | None:
-    """运行单个游戏的爬虫，带重试。"""
-    for attempt in range(3):
-        try:
-            module = importlib.import_module(f"{slug}_spider")
-            data = module.fetch_today()
-            # 校验
-            validate(data, slug)
-            print(f"  ✅ {slug}: {len(data.get('answers', {}).get('prompts', []))} prompts")
-            return data
-        except Exception as e:
-            print(f"  ⚠️  {slug} attempt {attempt+1} failed: {e}", file=sys.stderr)
-            if attempt < 2:
-                import time
-                time.sleep(60 * (attempt + 1))  # 60s, 120s 等待
-    return None
-
-def validate(data: dict, slug: str):
-    """基础校验：prompts 数量、每个有答案、有 gem。"""
+def _validate_game(data: dict, slug: str):
     answers = data.get("answers", {})
     prompts = answers.get("prompts", [])
-
     if len(prompts) == 0:
-        raise ValueError("No prompts found")
-    if len(prompts) != 7:
-        print(f"  ⚠️  Warning: expected 7 prompts, got {len(prompts)}", file=sys.stderr)
+        raise ValueError(f"{slug}: no prompts")
+    if slug == "krillion" and len(prompts) != 7:
+        raise ValueError(f"{slug}: expected 7 prompts, got {len(prompts)}")
+    for p in prompts:
+        if not p.get("prompt"):
+            raise ValueError(f"{slug}: prompt {p.get('index')} has empty text")
 
-    for i, p in enumerate(prompts):
-        p_answers = p.get("answers", [])
-        if not p_answers:
-            print(f"  ⚠️  Warning: prompt {i+1} has no answers", file=sys.stderr)
-        # 至少有 One in a Krillion / Mythic tier
-        tier_names = [a.get("tier", "") for a in p_answers]
-        has_gem = any("krillion" in t.lower() or "mythic" in t.lower() or "gem" in t.lower() for t in tier_names)
-        if not has_gem and len(p_answers) > 3:
-            print(f"  ⚠️  Warning: prompt {i+1} may be missing gem tier", file=sys.stderr)
+
+def safe_write(path: Path, data, validator=None):
+    """先写临时文件，校验通过再原子替换。"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    try:
+        if validator:
+            validator(json.loads(tmp.read_text(encoding="utf-8")))
+        tmp.replace(path)
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
+
+
+def run_spider(slug: str):
+    module = importlib.import_module(f"{slug}_spider")
+    last_error = None
+
+    for attempt in range(3):  # 首次 + 2 次重试
+        try:
+            return module.fetch_today()
+        except Exception as e:
+            last_error = e
+            retryable = isinstance(e, NETWORK_ERRORS) or (
+                isinstance(e, httpx.HTTPStatusError)
+                and e.response is not None
+                and e.response.status_code >= 500
+            )
+            if not retryable:
+                raise
+            if attempt < 2:
+                print(f"  {slug}: retryable error ({e.__class__.__name__}), wait 30s", file=sys.stderr)
+                time.sleep(30)
+
+    raise last_error
+
+
+def run_history():
+    module = importlib.import_module("krillion_spider")
+    if not hasattr(module, "fetch_history"):
+        return
+    fresh = module.fetch_history()
+    if not fresh:
+        print("  history: no published dives found")
+        return
+
+    existing = json.loads(HISTORY_PATH.read_text(encoding="utf-8")) if HISTORY_PATH.exists() else {}
+    dives = {d["dive_no"]: d for d in existing.get("dives", [])}
+    for d in fresh:
+        dives[d["dive_no"]] = d
+    merged = {
+        "game": "krillion",
+        "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00"),
+        "dives": sorted(dives.values(), key=lambda d: d["dive_no"], reverse=True)[:60],
+    }
+    safe_write(HISTORY_PATH, merged)
+    print(f"  history: {len(fresh)} published dives scanned, {len(merged['dives'])} stored")
+
 
 def main():
-    slugs = ["krillion", "krillion-unlimited", "minellion", "undrillion", "fortkrillion"]
     errors = {}
+    print(f"Spider run at {datetime.now(timezone.utc).isoformat()}")
 
-    print(f"🕷️  Spider run at {datetime.now(timezone.utc).isoformat()}")
+    for slug in SLUGS:
+        print(f"→ {slug}")
+        try:
+            data = run_spider(slug)
+            safe_write(DATA_DIR / f"{slug}.json", data, lambda d: _validate_game(d, slug))
+            print(f"  ok: {len(data['answers']['prompts'])} prompts, status={data['answers'].get('status', 'n/a')}")
+        except Exception as e:
+            errors[slug] = f"{e.__class__.__name__}: {e}"
+            print(f"  FAILED: {e}", file=sys.stderr)
 
-    for slug in slugs:
-        print(f"\n→ {slug}")
-        data = run_spider(slug)
-        if data:
-            write_json(DATA_DIR / f"{slug}.json", data)
-        else:
-            errors[slug] = "All 3 attempts failed"
-            # 保留旧文件不覆盖
+    try:
+        run_history()
+    except Exception as e:
+        errors["history"] = f"{e.__class__.__name__}: {e}"
+        print(f"  history FAILED: {e}", file=sys.stderr)
 
-    # 写 errors.json（如果有错误）
     if errors:
-        error_path = SCRIPTS_DIR / "errors.json"
-        write_json(error_path, {
+        safe_write(SCRIPTS_DIR / "errors.json", {
             "errors": errors,
             "time": datetime.now(timezone.utc).isoformat(),
         })
-        print(f"\n❌ Errors: {errors}", file=sys.stderr)
         sys.exit(1)
-    else:
-        # 清除旧 errors.json
-        err = SCRIPTS_DIR / "errors.json"
-        if err.exists():
-            err.unlink()
-        print("\n✅ All spiders succeeded")
-        sys.exit(0)
+
+    err = SCRIPTS_DIR / "errors.json"
+    if err.exists():
+        err.unlink()
+    print("All spiders succeeded")
+
 
 if __name__ == "__main__":
     main()

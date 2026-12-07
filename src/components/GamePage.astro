@@ -13,13 +13,6 @@ const { game } = Astro.props;
 const today = new Date();
 const dateStr = today.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 
-// 统一显示为北京时间，避免 ISO 原始串
-const updatedStr = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Asia/Shanghai',
-  year: 'numeric', month: 'short', day: '2-digit',
-  hour: '2-digit', minute: '2-digit', hour12: false,
-}).format(new Date(game.updatedAt)).replace(',', '') + ' (UTC+8)';
-
 const siteOrigin = Astro.site ? Astro.site.origin : Astro.url.origin;
 const currentPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const pageUrl = new URL(currentPath, siteOrigin).href;
@@ -73,15 +66,18 @@ const structuredData = {
   <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2">
     {game.name} Answer Today ({dateStr})
   </h1>
-  <p class="text-sm text-gray-500 mb-6">
-    Last updated: {updatedStr} &middot; {game.answers.date || dateStr} Dive
+  <p class="text-sm text-gray-500 mb-5">
+    {game.answers.prompt_date || game.answers.date || dateStr}
+    {game.answers.dive_no ? ` · Dive #${game.answers.dive_no}` : ''}
+    <span class="mx-1">·</span>
+    <a href="#how-to-play" class="text-brand-600 hover:underline">How to play {game.name} →</a>
   </p>
 
   <!-- 模块 2: 当日答案块 —— 首屏内 -->
   <AnswerBlock game={game} />
 
   <!-- 模块 3: 怎么玩 -->
-  <section class="mb-8">
+  <section id="how-to-play" class="mb-8 scroll-mt-20">
     <h2 class="text-2xl font-bold text-gray-900 mb-3">How to Play {game.name}</h2>
     <div class="prose max-w-none text-gray-700" set:html={game.content.howToPlay} />
   </section>
