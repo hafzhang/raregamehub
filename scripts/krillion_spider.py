@@ -35,7 +35,7 @@ CONFIG = {
     "min_page_bytes": 5000,
     "min_body_text_chars": 800,
     "prompt_list_selector": "ol",
-    "lookback_dives": 15,
+    "lookback_dives": 20,
     "request_interval_seconds": 2.0,
 }
 
@@ -109,7 +109,7 @@ def _find_latest_dive_number(html: str) -> int | None:
 
 
 def _parse_with_answers(html: str) -> list[dict] | None:
-    """旧版结构：h3 = prompt，h4 = tier，答案在紧随其后的列表里。"""
+    """已公布的结构：h3 = prompt，答案收在 <details> 里的 .answer-tier 块中。"""
     soup = BeautifulSoup(html, "html.parser")
     h3s = soup.find_all("h3")
     if not h3s:
@@ -117,32 +117,51 @@ def _parse_with_answers(html: str) -> list[dict] | None:
 
     prompts = []
     for idx, h3 in enumerate(h3s):
-        prompt_text = re.sub(r"^\d+\.\s*", "", h3.get_text().strip())
+        prompt_text = re.sub(r"^\d+\.\s*", "", h3.get_text(" ", strip=True))
+        if not prompt_text:
+            continue
         prompt_data = {"index": idx + 1, "prompt": prompt_text, "answers": []}
 
-        current_tier, current_points = None, 0
-        el = h3.find_next_sibling()
-        while el and el.name != "h3":
-            if el.name == "h4":
-                tier_text = el.get_text().strip().lower()
-                for key, name in TIER_KEYS.items():
-                    if key in tier_text:
-                        current_tier = name
-                        m = re.search(r"\((\d+)\)", el.get_text())
-                        current_points = int(m.group(1)) if m else 0
-                        break
-            elif current_tier and el.name in ("ul", "p", "div", "li"):
-                text = el.get_text().strip()
-                if text and len(text) < 200:
-                    for part in re.split(r"[·,\n]+", text):
-                        ans = part.strip().rstrip(".")
-                        if ans and 1 < len(ans) < 60 and not ans.startswith(("The ", "This ")):
-                            seen = [a["text"].lower() for a in prompt_data["answers"]]
-                            if ans.lower() not in seen:
-                                prompt_data["answers"].append({
-                                    "text": ans, "tier": current_tier, "points": current_points,
-                                })
-            el = el.find_next_sibling()
+        card = h3.find_parent("article") or h3.parent
+        if card is None:
+            continue
+
+        for block in card.select(".answer-tier"):
+            head = block.find("h4") or block.find("summary")
+            if not head:
+                continue
+            head_text = head.get_text(" ", strip=True)
+            tier, points = None, 0
+            for key, name in TIER_KEYS.items():
+                if key in head_text.lower():
+                    tier = name
+                    m = re.search(r"\((\d+)\)", head_text)
+                    points = int(m.group(1)) if m else 0
+                    break
+            if not tier:
+                continue
+
+            names = []
+            ul = block.find("ul")
+            if ul:
+                for li in ul.find_all("li"):
+                    strong = li.find("strong")
+                    if strong:
+                        names.append(strong.get_text(" ", strip=True))
+                    else:
+                        names.append(li.get_text(" ", strip=True).split("—")[0].strip())
+            else:
+                p = block.find("p", class_="answer-list") or block.find("p")
+                if p:
+                    names.extend(n.strip() for n in p.get_text(" ", strip=True).split("·"))
+
+            seen = {a["text"].lower() for a in prompt_data["answers"]}
+            for n in names:
+                n = n.strip().rstrip(".")
+                if n and 1 < len(n) < 80 and n.lower() not in seen:
+                    prompt_data["answers"].append({"text": n, "tier": tier, "points": points})
+                    seen.add(n.lower())
+
         prompts.append(prompt_data)
 
     return prompts if any(p["answers"] for p in prompts) else None

@@ -101,7 +101,8 @@ def run_history():
 
 
 def main():
-    errors = {}
+    fatal = {}
+    warnings = {}
     print(f"Spider run at {datetime.now(timezone.utc).isoformat()}")
 
     for slug in SLUGS:
@@ -111,25 +112,28 @@ def main():
             safe_write(DATA_DIR / f"{slug}.json", data, lambda d: _validate_game(d, slug))
             print(f"  ok: {len(data['answers']['prompts'])} prompts, status={data['answers'].get('status', 'n/a')}")
         except Exception as e:
-            errors[slug] = f"{e.__class__.__name__}: {e}"
+            fatal[slug] = f"{e.__class__.__name__}: {e}"
             print(f"  FAILED: {e}", file=sys.stderr)
 
+    # 归档回扫是辅助数据：失败只告警，不阻断已抓到的当日数据上线
     try:
         run_history()
     except Exception as e:
-        errors["history"] = f"{e.__class__.__name__}: {e}"
-        print(f"  history FAILED: {e}", file=sys.stderr)
-
-    if errors:
-        safe_write(SCRIPTS_DIR / "errors.json", {
-            "errors": errors,
-            "time": datetime.now(timezone.utc).isoformat(),
-        })
-        sys.exit(1)
+        warnings["history"] = f"{e.__class__.__name__}: {e}"
+        print(f"  history WARNING: {e}", file=sys.stderr)
 
     err = SCRIPTS_DIR / "errors.json"
-    if err.exists():
+    if fatal or warnings:
+        safe_write(err, {
+            "fatal": fatal,
+            "warnings": warnings,
+            "time": datetime.now(timezone.utc).isoformat(),
+        })
+    elif err.exists():
         err.unlink()
+
+    if fatal:
+        sys.exit(1)
     print("All spiders succeeded")
 
 
