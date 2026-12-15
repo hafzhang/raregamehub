@@ -6,13 +6,13 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-14T10:03:18+00:00",
+  "updatedAt": "2026-12-15T05:05:19+00:00",
   "answers": {
     "status": "prompt_only",
     "dive_no": 152,
-    "prompt_date": "2026-12-14",
+    "prompt_date": "2026-12-15",
     "published_date": null,
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "diveNumber": 152,
     "sourceUrl": "https://krillion.run/answers/dive-152/",
     "confirmed_prompts": 0,
@@ -65,6 +65,10 @@
     },
     {
       "date": "2026-12-14",
+      "diveNumber": 152
+    },
+    {
+      "date": "2026-12-15",
       "diveNumber": 152
     }
   ],
