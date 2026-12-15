@@ -244,7 +244,8 @@ def fetch_today() -> dict:
     }
     game["updatedAt"] = now_iso
 
-    recent = game.get("recentAnswers", [])
+    # recentAnswers 按 dive 去重，避免同一天多次运行时重复
+    recent = [r for r in game.get("recentAnswers", []) if r.get("diveNumber") != latest]
     recent.append({"date": today, "diveNumber": latest})
     game["recentAnswers"] = recent[-7:]
     return game

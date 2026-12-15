@@ -36,7 +36,7 @@ def _write_answers(game: dict, prompts: list[dict], today_str: str, **extra) -> 
         **extra,
     }
     game["updatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
-    recent = game.get("recentAnswers", [])
+    recent = [r for r in game.get("recentAnswers", []) if r.get("date") != today_str]
     recent.append({"date": today_str, "summary": "Daily update"})
     game["recentAnswers"] = recent[-7:]
     return game

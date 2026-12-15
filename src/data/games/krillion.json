@@ -6,50 +6,50 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-14T10:03:18+00:00",
+  "updatedAt": "2026-12-15T05:52:02+00:00",
   "answers": {
     "status": "prompt_only",
-    "dive_no": 152,
-    "prompt_date": "2026-12-14",
+    "dive_no": 153,
+    "prompt_date": "2026-12-15",
     "published_date": null,
-    "date": "2026-12-14",
-    "diveNumber": 152,
-    "sourceUrl": "https://krillion.run/answers/dive-152/",
+    "date": "2026-12-15",
+    "diveNumber": 153,
+    "sourceUrl": "https://krillion.run/answers/dive-153/",
     "confirmed_prompts": 0,
     "prompts": [
       {
         "index": 1,
-        "prompt": "Name a vehicle you steer without a steering wheel",
+        "prompt": "Name something designed to spray water",
         "answers": []
       },
       {
         "index": 2,
-        "prompt": "Name a song by Rihanna, Bruno Mars, Adele, Beyoncé, Ed Sheeran or The Weeknd",
+        "prompt": "Name a movie where the main character is female (1,000+ IMDb votes)",
         "answers": []
       },
       {
         "index": 3,
-        "prompt": "Name a type of cheese or a type of yogurt (flavors don’t count)",
+        "prompt": "Name a way to move on foot",
         "answers": []
       },
       {
         "index": 4,
-        "prompt": "Name a city or town in France, Spain, Germany, Switzerland, or Austria",
+        "prompt": "Name a real spoken language that doesn’t end in -an, -ish, or -ese",
         "answers": []
       },
       {
         "index": 5,
-        "prompt": "Name a job where you wear gloves",
+        "prompt": "Name an animal with spots or stripes",
         "answers": []
       },
       {
         "index": 6,
-        "prompt": "Name a one-word animal with the same letter twice in a row (like rabbit)",
+        "prompt": "Name a fictional restaurant, café, or bar",
         "answers": []
       },
       {
         "index": 7,
-        "prompt": "Name a man-made object with legs",
+        "prompt": "Name something that retracts",
         "answers": []
       }
     ]
@@ -66,6 +66,10 @@
     {
       "date": "2026-12-14",
       "diveNumber": 152
+    },
+    {
+      "date": "2026-12-15",
+      "diveNumber": 153
     }
   ],
   "content": {

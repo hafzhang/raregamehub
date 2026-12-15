@@ -4,6 +4,7 @@ import Breadcrumb from './Breadcrumb.astro';
 import AnswerBlock from './AnswerBlock.astro';
 import RecentAnswers from './RecentAnswers.astro';
 import siteData from '../data/site.json';
+import krillionHistory from '../data/krillion-history.json';
 
 interface Props {
   game: any;
@@ -108,7 +109,7 @@ const structuredData = {
   </section>
 
   <!-- 模块 7: 最近 7 天答案 -->
-  <RecentAnswers game={game} />
+  <RecentAnswers game={game} history={game.slug === 'krillion' ? krillionHistory : null} />
 
   <!-- 模块 8: 更多每日游戏（内链） -->
   <section class="mb-8">
