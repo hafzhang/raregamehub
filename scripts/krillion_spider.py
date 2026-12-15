@@ -245,9 +245,12 @@ def fetch_today() -> dict:
     game["updatedAt"] = now_iso
 
     # recentAnswers 按 dive 去重，避免同一天多次运行时重复
-    recent = [r for r in game.get("recentAnswers", []) if r.get("diveNumber") != latest]
-    recent.append({"date": today, "diveNumber": latest})
-    game["recentAnswers"] = recent[-7:]
+    seen_dives = {}
+    for r in game.get("recentAnswers", []):
+        if r.get("diveNumber") is not None:
+            seen_dives[r["diveNumber"]] = r
+    seen_dives[latest] = {"date": today, "diveNumber": latest}
+    game["recentAnswers"] = sorted(seen_dives.values(), key=lambda r: r["diveNumber"])[-7:]
     return game
 
 
