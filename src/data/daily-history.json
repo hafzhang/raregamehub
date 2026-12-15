@@ -3,19 +3,186 @@
     {
       "date": "2026-12-06",
       "prompts": [
-        { "index": 1, "prompt": "Name a country that starts with Z", "answers": [{ "text": "Zambia" }, { "text": "Zimbabwe" }] },
-        { "index": 2, "prompt": "Name a winter sport", "answers": [{ "text": "Skiing" }, { "text": "Curling" }, { "text": "Biathlon" }] },
-        { "index": 3, "prompt": "Name a type of pasta", "answers": [{ "text": "Spaghetti" }, { "text": "Farfalle" }, { "text": "Pappardelle" }] },
-        { "index": 4, "prompt": "Name an ocean trench", "answers": [{ "text": "Mariana Trench" }, { "text": "Tonga Trench" }] }
+        {
+          "index": 1,
+          "prompt": "Name a country that starts with Z",
+          "answers": [
+            {
+              "text": "Zambia"
+            },
+            {
+              "text": "Zimbabwe"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "prompt": "Name a winter sport",
+          "answers": [
+            {
+              "text": "Skiing"
+            },
+            {
+              "text": "Curling"
+            },
+            {
+              "text": "Biathlon"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "prompt": "Name a type of pasta",
+          "answers": [
+            {
+              "text": "Spaghetti"
+            },
+            {
+              "text": "Farfalle"
+            },
+            {
+              "text": "Pappardelle"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "prompt": "Name an ocean trench",
+          "answers": [
+            {
+              "text": "Mariana Trench"
+            },
+            {
+              "text": "Tonga Trench"
+            }
+          ]
+        }
       ]
     },
     {
       "date": "2026-12-07",
       "prompts": [
-        { "index": 1, "prompt": "Name a species of great ape", "answers": [{ "text": "Bonobo" }, { "text": "Orangutan" }, { "text": "Chimpanzee" }, { "text": "Gorilla" }] },
-        { "index": 2, "prompt": "Name an ocean trench", "answers": [{ "text": "Sunda Trench" }, { "text": "Kurile-Kamchatka Trench" }, { "text": "Puerto Rico Trench" }, { "text": "Tonga Trench" }, { "text": "Mariana Trench" }] },
-        { "index": 3, "prompt": "Name a type of cloud", "answers": [{ "text": "Lenticularis" }, { "text": "Altocumulus" }, { "text": "Nimbostratus" }, { "text": "Cirrus" }, { "text": "Cumulus" }] },
-        { "index": 4, "prompt": "Name a winter sport", "answers": [{ "text": "Skeleton" }, { "text": "Biathlon" }, { "text": "Curling" }, { "text": "Snowboarding" }, { "text": "Skiing" }] }
+        {
+          "index": 1,
+          "prompt": "Name a species of great ape",
+          "answers": [
+            {
+              "text": "Bonobo"
+            },
+            {
+              "text": "Orangutan"
+            },
+            {
+              "text": "Chimpanzee"
+            },
+            {
+              "text": "Gorilla"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "prompt": "Name an ocean trench",
+          "answers": [
+            {
+              "text": "Sunda Trench"
+            },
+            {
+              "text": "Kurile-Kamchatka Trench"
+            },
+            {
+              "text": "Puerto Rico Trench"
+            },
+            {
+              "text": "Tonga Trench"
+            },
+            {
+              "text": "Mariana Trench"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "prompt": "Name a type of cloud",
+          "answers": [
+            {
+              "text": "Lenticularis"
+            },
+            {
+              "text": "Altocumulus"
+            },
+            {
+              "text": "Nimbostratus"
+            },
+            {
+              "text": "Cirrus"
+            },
+            {
+              "text": "Cumulus"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "prompt": "Name a winter sport",
+          "answers": [
+            {
+              "text": "Skeleton"
+            },
+            {
+              "text": "Biathlon"
+            },
+            {
+              "text": "Curling"
+            },
+            {
+              "text": "Snowboarding"
+            },
+            {
+              "text": "Skiing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name a vehicle you steer without a steering wheel",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name a song by Rihanna, Bruno Mars, Adele, Beyoncé, Ed Sheeran or The Weeknd",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name a type of cheese or a type of yogurt (flavors don’t count)",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name a city or town in France, Spain, Germany, Switzerland, or Austria",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name a job where you wear gloves",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name a one-word animal with the same letter twice in a row (like rabbit)",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name a man-made object with legs",
+          "answers": []
+        }
       ]
     }
   ],
@@ -23,17 +190,1060 @@
     {
       "date": "2026-12-06",
       "prompts": [
-        { "index": 1, "prompt": "Name a Minecraft food item", "answers": [{ "text": "Bread" }, { "text": "Golden Apple" }, { "text": "Suspicious Stew" }] },
-        { "index": 2, "prompt": "Name a Minecraft enchantment", "answers": [{ "text": "Sharpness" }, { "text": "Mending" }, { "text": "Swift Sneak" }] },
-        { "index": 3, "prompt": "Name a redstone component", "answers": [{ "text": "Repeater" }, { "text": "Observer" }, { "text": "Sculk Sensor" }] }
+        {
+          "index": 1,
+          "prompt": "Name a Minecraft food item",
+          "answers": [
+            {
+              "text": "Bread"
+            },
+            {
+              "text": "Golden Apple"
+            },
+            {
+              "text": "Suspicious Stew"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "prompt": "Name a Minecraft enchantment",
+          "answers": [
+            {
+              "text": "Sharpness"
+            },
+            {
+              "text": "Mending"
+            },
+            {
+              "text": "Swift Sneak"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "prompt": "Name a redstone component",
+          "answers": [
+            {
+              "text": "Repeater"
+            },
+            {
+              "text": "Observer"
+            },
+            {
+              "text": "Sculk Sensor"
+            }
+          ]
+        }
       ]
     },
     {
       "date": "2026-12-07",
       "prompts": [
-        { "index": 1, "prompt": "Name a Minecraft rare block", "answers": [{ "text": "Ancient Debris" }, { "text": "Emerald Block" }, { "text": "Diamond Block" }] },
-        { "index": 2, "prompt": "Name a Minecraft mob", "answers": [{ "text": "Elder Guardian" }, { "text": "Endermite" }, { "text": "Warden" }] },
-        { "index": 3, "prompt": "Name a Minecraft biome", "answers": [{ "text": "Deep Dark" }, { "text": "Eroded Badlands" }, { "text": "Mushroom Fields" }] }
+        {
+          "index": 1,
+          "prompt": "Name a Minecraft rare block",
+          "answers": [
+            {
+              "text": "Ancient Debris"
+            },
+            {
+              "text": "Emerald Block"
+            },
+            {
+              "text": "Diamond Block"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "prompt": "Name a Minecraft mob",
+          "answers": [
+            {
+              "text": "Elder Guardian"
+            },
+            {
+              "text": "Endermite"
+            },
+            {
+              "text": "Warden"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "prompt": "Name a Minecraft biome",
+          "answers": [
+            {
+              "text": "Deep Dark"
+            },
+            {
+              "text": "Eroded Badlands"
+            },
+            {
+              "text": "Mushroom Fields"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name a Minecraft rare block",
+          "answers": [
+            {
+              "text": "Coal Block",
+              "tier": "Basic",
+              "depth": 6
+            },
+            {
+              "text": "Iron Block",
+              "tier": "Uncommon",
+              "depth": 8
+            },
+            {
+              "text": "Gold Block",
+              "tier": "Uncommon",
+              "depth": 10
+            },
+            {
+              "text": "Diamond Block",
+              "tier": "Rare",
+              "depth": 14
+            },
+            {
+              "text": "Emerald Block",
+              "tier": "Deep Cut",
+              "depth": 18
+            },
+            {
+              "text": "Ancient Debris",
+              "tier": "Mythic",
+              "depth": 30
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "prompt": "Name a Minecraft mob",
+          "answers": [
+            {
+              "text": "Cow",
+              "tier": "Basic",
+              "depth": 6
+            },
+            {
+              "text": "Zombie",
+              "tier": "Uncommon",
+              "depth": 9
+            },
+            {
+              "text": "Creeper",
+              "tier": "Uncommon",
+              "depth": 10
+            },
+            {
+              "text": "Warden",
+              "tier": "Rare",
+              "depth": 14
+            },
+            {
+              "text": "Wither Skeleton",
+              "tier": "Deep Cut",
+              "depth": 18
+            },
+            {
+              "text": "Endermite",
+              "tier": "Legendary",
+              "depth": 22
+            },
+            {
+              "text": "Elder Guardian",
+              "tier": "Mythic",
+              "depth": 30
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "prompt": "Name a Minecraft biome",
+          "answers": [
+            {
+              "text": "Plains",
+              "tier": "Basic",
+              "depth": 6
+            },
+            {
+              "text": "Forest",
+              "tier": "Uncommon",
+              "depth": 9
+            },
+            {
+              "text": "Desert",
+              "tier": "Uncommon",
+              "depth": 10
+            },
+            {
+              "text": "Mushroom Fields",
+              "tier": "Rare",
+              "depth": 13
+            },
+            {
+              "text": "Badlands",
+              "tier": "Deep Cut",
+              "depth": 17
+            },
+            {
+              "text": "Eroded Badlands",
+              "tier": "Legendary",
+              "depth": 22
+            },
+            {
+              "text": "Deep Dark",
+              "tier": "Mythic",
+              "depth": 30
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "prompt": "Name a Minecraft food item",
+          "answers": [
+            {
+              "text": "Bread",
+              "tier": "Basic",
+              "depth": 6
+            },
+            {
+              "text": "Apple",
+              "tier": "Uncommon",
+              "depth": 9
+            },
+            {
+              "text": "Cooked Beef",
+              "tier": "Uncommon",
+              "depth": 10
+            },
+            {
+              "text": "Golden Apple",
+              "tier": "Rare",
+              "depth": 13
+            },
+            {
+              "text": "Enchanted Golden Apple",
+              "tier": "Deep Cut",
+              "depth": 18
+            },
+            {
+              "text": "Glow Berries",
+              "tier": "Legendary",
+              "depth": 22
+            },
+            {
+              "text": "Suspicious Stew",
+              "tier": "Mythic",
+              "depth": 30
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "prompt": "Name a Minecraft enchantment",
+          "answers": [
+            {
+              "text": "Sharpness",
+              "tier": "Basic",
+              "depth": 6
+            },
+            {
+              "text": "Protection",
+              "tier": "Uncommon",
+              "depth": 9
+            },
+            {
+              "text": "Efficiency",
+              "tier": "Uncommon",
+              "depth": 10
+            },
+            {
+              "text": "Mending",
+              "tier": "Rare",
+              "depth": 14
+            },
+            {
+              "text": "Frost Walker",
+              "tier": "Deep Cut",
+              "depth": 18
+            },
+            {
+              "text": "Soul Speed",
+              "tier": "Legendary",
+              "depth": 23
+            },
+            {
+              "text": "Swift Sneak",
+              "tier": "Mythic",
+              "depth": 30
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "prompt": "Name a redstone component",
+          "answers": [
+            {
+              "text": "Redstone Torch",
+              "tier": "Basic",
+              "depth": 6
+            },
+            {
+              "text": "Repeater",
+              "tier": "Uncommon",
+              "depth": 9
+            },
+            {
+              "text": "Comparator",
+              "tier": "Uncommon",
+              "depth": 11
+            },
+            {
+              "text": "Observer",
+              "tier": "Rare",
+              "depth": 14
+            },
+            {
+              "text": "Daylight Detector",
+              "tier": "Deep Cut",
+              "depth": 17
+            },
+            {
+              "text": "Target Block",
+              "tier": "Legendary",
+              "depth": 22
+            },
+            {
+              "text": "Sculk Sensor",
+              "tier": "Mythic",
+              "depth": 30
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "prompt": "Name a Minecraft item",
+          "answers": [
+            {
+              "text": "Coal",
+              "tier": "Basic",
+              "depth": 6
+            },
+            {
+              "text": "Iron Ingot",
+              "tier": "Uncommon",
+              "depth": 9
+            },
+            {
+              "text": "Diamond",
+              "tier": "Uncommon",
+              "depth": 11
+            },
+            {
+              "text": "Netherite Ingot",
+              "tier": "Rare",
+              "depth": 14
+            },
+            {
+              "text": "Echo Shard",
+              "tier": "Deep Cut",
+              "depth": 17
+            },
+            {
+              "text": "Disc Fragment",
+              "tier": "Legendary",
+              "depth": 23
+            },
+            {
+              "text": "Nether Star",
+              "tier": "Mythic",
+              "depth": 30
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "undrillion": [
+    {
+      "date": "2026-12-15",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name an Irish county",
+          "answers": [
+            {
+              "text": "Offaly",
+              "tier": "One in an Undrillion",
+              "points": 100
+            },
+            {
+              "text": "Leitrim",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Mayo",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Cork",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Dublin",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "prompt": "Name a Celtic symbol",
+          "answers": [
+            {
+              "text": "Triskelion",
+              "tier": "One in an Undrillion",
+              "points": 100
+            },
+            {
+              "text": "Triquetra",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Claddagh Ring",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Harp",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Shamrock",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "prompt": "Name an Irish writer",
+          "answers": [
+            {
+              "text": "Flann O'Brien",
+              "tier": "One in an Undrillion",
+              "points": 100
+            },
+            {
+              "text": "Samuel Beckett",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Bram Stoker",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Oscar Wilde",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "James Joyce",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "prompt": "Name an Irish sport or game",
+          "answers": [
+            {
+              "text": "Rounders",
+              "tier": "One in an Undrillion",
+              "points": 100
+            },
+            {
+              "text": "Handball",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Camogie",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Gaelic Football",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Hurling",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "prompt": "Name a traditional Irish food",
+          "answers": [
+            {
+              "text": "Drisheen",
+              "tier": "One in an Undrillion",
+              "points": 100
+            },
+            {
+              "text": "Coddle",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Boxty",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Soda Bread",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Irish Stew",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "prompt": "Name an Irish city",
+          "answers": [
+            {
+              "text": "Drogheda",
+              "tier": "One in an Undrillion",
+              "points": 100
+            },
+            {
+              "text": "Kilkenny",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Limerick",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Galway",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Dublin",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "prompt": "Name an Irish music act",
+          "answers": [
+            {
+              "text": "Clannad",
+              "tier": "One in an Undrillion",
+              "points": 100
+            },
+            {
+              "text": "The Dubliners",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Thin Lizzy",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "The Cranberries",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "U2",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fortkrillion": [
+    {
+      "date": "2026-12-15",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name a Fortnite named location",
+          "answers": [
+            {
+              "text": "Catty Corner",
+              "tier": "One in a Krillion",
+              "points": 100
+            },
+            {
+              "text": "Dirty Docks",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Retail Row",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Pleasant Park",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Tilted Towers",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "prompt": "Name a Fortnite weapon",
+          "answers": [
+            {
+              "text": "Boom Sniper Rifle",
+              "tier": "One in a Krillion",
+              "points": 100
+            },
+            {
+              "text": "Rail Gun",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Dragon Breath Shotgun",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Combat SMG",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Pump Shotgun",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "prompt": "Name a Fortnite skin or outfit",
+          "answers": [
+            {
+              "text": "Renegade Raider",
+              "tier": "One in a Krillion",
+              "points": 100
+            },
+            {
+              "text": "Raven",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Midas",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Jonesy",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Peely",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "prompt": "Name a Fortnite emote",
+          "answers": [
+            {
+              "text": "Electro Shuffle",
+              "tier": "One in a Krillion",
+              "points": 100
+            },
+            {
+              "text": "Orange Justice",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Take the L",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Default Dance",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Floss",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "prompt": "Name a Fortnite weapon rarity",
+          "answers": [
+            {
+              "text": "Exotic",
+              "tier": "One in a Krillion",
+              "points": 100
+            },
+            {
+              "text": "Mythic",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Legendary",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Epic",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Common",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "prompt": "Name a Fortnite vehicle",
+          "answers": [
+            {
+              "text": "Baller",
+              "tier": "One in a Krillion",
+              "points": 100
+            },
+            {
+              "text": "Choppa",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Quadcrasher",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "ATK",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Battle Bus",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "prompt": "Name a Fortnite chapter or season",
+          "answers": [
+            {
+              "text": "Season OG",
+              "tier": "One in a Krillion",
+              "points": 100
+            },
+            {
+              "text": "Chapter 4",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Chapter 3",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Chapter 2",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Chapter 1",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "krillion-unlimited": [
+    {
+      "date": "2026-12-15",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name a type of tree",
+          "answers": [
+            {
+              "text": "Wollemia",
+              "tier": "One in a Krillion",
+              "points": 100
+            },
+            {
+              "text": "Ginkgo",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Baobab",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Maple",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Oak",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "prompt": "Name a country in Africa",
+          "answers": [
+            {
+              "text": "Comoros",
+              "tier": "One in a Krillion",
+              "points": 100
+            },
+            {
+              "text": "Lesotho",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Botswana",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Kenya",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Egypt",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "prompt": "Name a unit of measurement",
+          "answers": [
+            {
+              "text": "Slug",
+              "tier": "One in a Krillion",
+              "points": 100
+            },
+            {
+              "text": "Becquerel",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Pascal",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Litre",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Metre",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "prompt": "Name a chemical element",
+          "answers": [
+            {
+              "text": "Promethium",
+              "tier": "One in a Krillion",
+              "points": 100
+            },
+            {
+              "text": "Yttrium",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Gallium",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Iron",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Oxygen",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "prompt": "Name a famous painting",
+          "answers": [
+            {
+              "text": "The Ambassadors",
+              "tier": "One in a Krillion",
+              "points": 100
+            },
+            {
+              "text": "The Garden of Earthly Delights",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Guernica",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "The Last Supper",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Mona Lisa",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "prompt": "Name a programming language",
+          "answers": [
+            {
+              "text": "APL",
+              "tier": "One in a Krillion",
+              "points": 100
+            },
+            {
+              "text": "Fortran",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Haskell",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "JavaScript",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Python",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "prompt": "Name a board game",
+          "answers": [
+            {
+              "text": "Twilight Imperium",
+              "tier": "One in a Krillion",
+              "points": 100
+            },
+            {
+              "text": "Diplomacy",
+              "tier": "Deep Cut",
+              "points": 85
+            },
+            {
+              "text": "Catan",
+              "tier": "Rare",
+              "points": 60
+            },
+            {
+              "text": "Scrabble",
+              "tier": "Schooler",
+              "points": 30
+            },
+            {
+              "text": "Monopoly",
+              "tier": "Plankton",
+              "points": 10
+            }
+          ]
+        }
       ]
     }
   ]
