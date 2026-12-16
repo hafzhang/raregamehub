@@ -6,13 +6,13 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-15T05:52:02+00:00",
+  "updatedAt": "2026-12-16T05:05:28+00:00",
   "answers": {
     "status": "prompt_only",
     "dive_no": 153,
-    "prompt_date": "2026-12-15",
+    "prompt_date": "2026-12-16",
     "published_date": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "diveNumber": 153,
     "sourceUrl": "https://krillion.run/answers/dive-153/",
     "confirmed_prompts": 0,
@@ -49,7 +49,7 @@
       },
       {
         "index": 7,
-        "prompt": "Name something that retracts",
+        "prompt": "Name something that physically retracts",
         "answers": []
       }
     ]
@@ -64,7 +64,7 @@
       "diveNumber": 152
     },
     {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "diveNumber": 153
     }
   ],

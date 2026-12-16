@@ -184,6 +184,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name something designed to spray water",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name a movie where the main character is female (1,000+ IMDb votes)",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name a way to move on foot",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name a real spoken language that doesn’t end in -an, -ish, or -ese",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name an animal with spots or stripes",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name a fictional restaurant, café, or bar",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name something that physically retracts",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [
