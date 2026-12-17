@@ -6,50 +6,50 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-16T05:05:28+00:00",
+  "updatedAt": "2026-12-17T05:05:26+00:00",
   "answers": {
     "status": "prompt_only",
-    "dive_no": 153,
-    "prompt_date": "2026-12-16",
+    "dive_no": 154,
+    "prompt_date": "2026-12-17",
     "published_date": null,
-    "date": "2026-12-16",
-    "diveNumber": 153,
-    "sourceUrl": "https://krillion.run/answers/dive-153/",
+    "date": "2026-12-17",
+    "diveNumber": 154,
+    "sourceUrl": "https://krillion.run/answers/dive-154/",
     "confirmed_prompts": 0,
     "prompts": [
       {
         "index": 1,
-        "prompt": "Name something designed to spray water",
+        "prompt": "Name something you wear on your head",
         "answers": []
       },
       {
         "index": 2,
-        "prompt": "Name a movie where the main character is female (1,000+ IMDb votes)",
+        "prompt": "Name a country that starts and ends with a vowel (Y doesn't count)",
         "answers": []
       },
       {
         "index": 3,
-        "prompt": "Name a way to move on foot",
+        "prompt": "Name something round with a hole through the middle",
         "answers": []
       },
       {
         "index": 4,
-        "prompt": "Name a real spoken language that doesn’t end in -an, -ish, or -ese",
+        "prompt": "Name an illness you can catch from another person",
         "answers": []
       },
       {
         "index": 5,
-        "prompt": "Name an animal with spots or stripes",
+        "prompt": "Name a video game where you can fish",
         "answers": []
       },
       {
         "index": 6,
-        "prompt": "Name a fictional restaurant, café, or bar",
+        "prompt": "Name something man-made built to fly or float in the air, excluding motorized vehicles that carry people",
         "answers": []
       },
       {
         "index": 7,
-        "prompt": "Name something that physically retracts",
+        "prompt": "Name a sport whose main competitive format is one-on-one",
         "answers": []
       }
     ]
@@ -66,6 +66,10 @@
     {
       "date": "2026-12-16",
       "diveNumber": 153
+    },
+    {
+      "date": "2026-12-17",
+      "diveNumber": 154
     }
   ],
   "content": {

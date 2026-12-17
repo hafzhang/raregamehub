@@ -224,6 +224,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name something you wear on your head",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name a country that starts and ends with a vowel (Y doesn't count)",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name something round with a hole through the middle",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name an illness you can catch from another person",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name a video game where you can fish",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name something man-made built to fly or float in the air, excluding motorized vehicles that carry people",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name a sport whose main competitive format is one-on-one",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [
