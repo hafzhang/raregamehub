@@ -264,6 +264,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name a movie with aliens in it (1,000+ IMDb votes)",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name something that’s naturally pink",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name a city or town that starts with B",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name something that gets shorter as you use it up (no food)",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name a one-word food or drink that ends in I",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name a type of artwork",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name a player statistic in soccer, basketball, cricket, baseball, rugby, or American football",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [

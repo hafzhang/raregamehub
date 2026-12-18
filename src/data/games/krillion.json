@@ -6,50 +6,50 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-17T05:05:26+00:00",
+  "updatedAt": "2026-12-18T05:05:27+00:00",
   "answers": {
     "status": "prompt_only",
-    "dive_no": 154,
-    "prompt_date": "2026-12-17",
+    "dive_no": 155,
+    "prompt_date": "2026-12-18",
     "published_date": null,
-    "date": "2026-12-17",
-    "diveNumber": 154,
-    "sourceUrl": "https://krillion.run/answers/dive-154/",
+    "date": "2026-12-18",
+    "diveNumber": 155,
+    "sourceUrl": "https://krillion.run/answers/dive-155/",
     "confirmed_prompts": 0,
     "prompts": [
       {
         "index": 1,
-        "prompt": "Name something you wear on your head",
+        "prompt": "Name a movie with aliens in it (1,000+ IMDb votes)",
         "answers": []
       },
       {
         "index": 2,
-        "prompt": "Name a country that starts and ends with a vowel (Y doesn't count)",
+        "prompt": "Name something that’s naturally pink",
         "answers": []
       },
       {
         "index": 3,
-        "prompt": "Name something round with a hole through the middle",
+        "prompt": "Name a city or town that starts with B",
         "answers": []
       },
       {
         "index": 4,
-        "prompt": "Name an illness you can catch from another person",
+        "prompt": "Name something that gets shorter as you use it up (no food)",
         "answers": []
       },
       {
         "index": 5,
-        "prompt": "Name a video game where you can fish",
+        "prompt": "Name a one-word food or drink that ends in I",
         "answers": []
       },
       {
         "index": 6,
-        "prompt": "Name something man-made built to fly or float in the air, excluding motorized vehicles that carry people",
+        "prompt": "Name a type of artwork",
         "answers": []
       },
       {
         "index": 7,
-        "prompt": "Name a sport whose main competitive format is one-on-one",
+        "prompt": "Name a player statistic in soccer, basketball, cricket, baseball, rugby, or American football",
         "answers": []
       }
     ]
@@ -70,6 +70,10 @@
     {
       "date": "2026-12-17",
       "diveNumber": 154
+    },
+    {
+      "date": "2026-12-18",
+      "diveNumber": 155
     }
   ],
   "content": {
