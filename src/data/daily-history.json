@@ -304,6 +304,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name a job where you perform for a live audience",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name a fictional monkey, ape, or other non-human primate",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name an ingredient you can add to a Subway sandwich, Chipotle bowl, or Starbucks drink",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name a country with exactly two A’s in its name",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name a handbag or jewelry brand (watches don’t count as jewelry)",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name a TV show based on a book or comic (no manga)",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name a fruit with a four- or five-letter name",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [

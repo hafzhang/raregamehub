@@ -6,50 +6,50 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-18T05:05:27+00:00",
+  "updatedAt": "2026-12-19T05:05:22+00:00",
   "answers": {
     "status": "prompt_only",
-    "dive_no": 155,
-    "prompt_date": "2026-12-18",
+    "dive_no": 156,
+    "prompt_date": "2026-12-19",
     "published_date": null,
-    "date": "2026-12-18",
-    "diveNumber": 155,
-    "sourceUrl": "https://krillion.run/answers/dive-155/",
+    "date": "2026-12-19",
+    "diveNumber": 156,
+    "sourceUrl": "https://krillion.run/answers/dive-156/",
     "confirmed_prompts": 0,
     "prompts": [
       {
         "index": 1,
-        "prompt": "Name a movie with aliens in it (1,000+ IMDb votes)",
+        "prompt": "Name a job where you perform for a live audience",
         "answers": []
       },
       {
         "index": 2,
-        "prompt": "Name something that’s naturally pink",
+        "prompt": "Name a fictional monkey, ape, or other non-human primate",
         "answers": []
       },
       {
         "index": 3,
-        "prompt": "Name a city or town that starts with B",
+        "prompt": "Name an ingredient you can add to a Subway sandwich, Chipotle bowl, or Starbucks drink",
         "answers": []
       },
       {
         "index": 4,
-        "prompt": "Name something that gets shorter as you use it up (no food)",
+        "prompt": "Name a country with exactly two A’s in its name",
         "answers": []
       },
       {
         "index": 5,
-        "prompt": "Name a one-word food or drink that ends in I",
+        "prompt": "Name a handbag or jewelry brand (watches don’t count as jewelry)",
         "answers": []
       },
       {
         "index": 6,
-        "prompt": "Name a type of artwork",
+        "prompt": "Name a TV show based on a book or comic (no manga)",
         "answers": []
       },
       {
         "index": 7,
-        "prompt": "Name a player statistic in soccer, basketball, cricket, baseball, rugby, or American football",
+        "prompt": "Name a fruit with a four- or five-letter name",
         "answers": []
       }
     ]
@@ -74,6 +74,10 @@
     {
       "date": "2026-12-18",
       "diveNumber": 155
+    },
+    {
+      "date": "2026-12-19",
+      "diveNumber": 156
     }
   ],
   "content": {
