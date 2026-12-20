@@ -344,6 +344,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name something you squeeze to use",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name a button on a calculator",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name something that uses ink (excluding paper and printed materials)",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name a type of salt or sugar used in food",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name a country with under 20 million people that isn’t an island nation",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name an animal with a two-syllable name",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name a movie starring Leonardo DiCaprio, Brad Pitt, Tom Hanks, Anne Hathaway, Angelina Jolie, or Emma Stone",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [

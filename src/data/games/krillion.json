@@ -6,50 +6,50 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-19T05:05:22+00:00",
+  "updatedAt": "2026-12-20T05:05:47+00:00",
   "answers": {
     "status": "prompt_only",
-    "dive_no": 156,
-    "prompt_date": "2026-12-19",
+    "dive_no": 157,
+    "prompt_date": "2026-12-20",
     "published_date": null,
-    "date": "2026-12-19",
-    "diveNumber": 156,
-    "sourceUrl": "https://krillion.run/answers/dive-156/",
+    "date": "2026-12-20",
+    "diveNumber": 157,
+    "sourceUrl": "https://krillion.run/answers/dive-157/",
     "confirmed_prompts": 0,
     "prompts": [
       {
         "index": 1,
-        "prompt": "Name a job where you perform for a live audience",
+        "prompt": "Name something you squeeze to use",
         "answers": []
       },
       {
         "index": 2,
-        "prompt": "Name a fictional monkey, ape, or other non-human primate",
+        "prompt": "Name a button on a calculator",
         "answers": []
       },
       {
         "index": 3,
-        "prompt": "Name an ingredient you can add to a Subway sandwich, Chipotle bowl, or Starbucks drink",
+        "prompt": "Name something that uses ink (excluding paper and printed materials)",
         "answers": []
       },
       {
         "index": 4,
-        "prompt": "Name a country with exactly two A’s in its name",
+        "prompt": "Name a type of salt or sugar used in food",
         "answers": []
       },
       {
         "index": 5,
-        "prompt": "Name a handbag or jewelry brand (watches don’t count as jewelry)",
+        "prompt": "Name a country with under 20 million people that isn’t an island nation",
         "answers": []
       },
       {
         "index": 6,
-        "prompt": "Name a TV show based on a book or comic (no manga)",
+        "prompt": "Name an animal with a two-syllable name",
         "answers": []
       },
       {
         "index": 7,
-        "prompt": "Name a fruit with a four- or five-letter name",
+        "prompt": "Name a movie starring Leonardo DiCaprio, Brad Pitt, Tom Hanks, Anne Hathaway, Angelina Jolie, or Emma Stone",
         "answers": []
       }
     ]
@@ -78,6 +78,10 @@
     {
       "date": "2026-12-19",
       "diveNumber": 156
+    },
+    {
+      "date": "2026-12-20",
+      "diveNumber": 157
     }
   ],
   "content": {
