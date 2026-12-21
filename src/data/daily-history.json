@@ -384,6 +384,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name a seafood dish",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name an app with green in its icon",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name a sport played with a ball smaller than a soccer ball",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name a city or town in Canada, Australia or New Zealand",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name something designed to be used once and thrown away",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name a real-world spoken language that starts with a vowel",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name an app or product by Google, Microsoft or Adobe",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [
