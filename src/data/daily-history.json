@@ -424,6 +424,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name something you pick up by its handle",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name a job that ends in -ist",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name a device designed to heat something up",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name a country that ranks in its continent’s top 5 by population",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name a playing position in any professional sport (playing styles don't count)",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name something you fill with water before using it",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name a movie where the main character's name is in the title (1,000+ IMDb votes)",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [

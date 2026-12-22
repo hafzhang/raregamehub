@@ -6,59 +6,55 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-21T05:05:30+00:00",
+  "updatedAt": "2026-12-22T05:05:28+00:00",
   "answers": {
     "status": "prompt_only",
-    "dive_no": 158,
-    "prompt_date": "2026-12-21",
+    "dive_no": 159,
+    "prompt_date": "2026-12-22",
     "published_date": null,
-    "date": "2026-12-21",
-    "diveNumber": 158,
-    "sourceUrl": "https://krillion.run/answers/dive-158/",
+    "date": "2026-12-22",
+    "diveNumber": 159,
+    "sourceUrl": "https://krillion.run/answers/dive-159/",
     "confirmed_prompts": 0,
     "prompts": [
       {
         "index": 1,
-        "prompt": "Name a seafood dish",
+        "prompt": "Name something you pick up by its handle",
         "answers": []
       },
       {
         "index": 2,
-        "prompt": "Name an app with green in its icon",
+        "prompt": "Name a job that ends in -ist",
         "answers": []
       },
       {
         "index": 3,
-        "prompt": "Name a sport played with a ball smaller than a soccer ball",
+        "prompt": "Name a device designed to heat something up",
         "answers": []
       },
       {
         "index": 4,
-        "prompt": "Name a city or town in Canada, Australia or New Zealand",
+        "prompt": "Name a country that ranks in its continent’s top 5 by population",
         "answers": []
       },
       {
         "index": 5,
-        "prompt": "Name something designed to be used once and thrown away",
+        "prompt": "Name a playing position in any professional sport (playing styles don't count)",
         "answers": []
       },
       {
         "index": 6,
-        "prompt": "Name a real-world spoken language that starts with a vowel",
+        "prompt": "Name something you fill with water before using it",
         "answers": []
       },
       {
         "index": 7,
-        "prompt": "Name an app or product by Google, Microsoft or Adobe",
+        "prompt": "Name a movie where the main character's name is in the title (1,000+ IMDb votes)",
         "answers": []
       }
     ]
   },
   "recentAnswers": [
-    {
-      "date": "2026-12-14",
-      "diveNumber": 152
-    },
     {
       "date": "2026-12-16",
       "diveNumber": 153
@@ -82,6 +78,10 @@
     {
       "date": "2026-12-21",
       "diveNumber": 158
+    },
+    {
+      "date": "2026-12-22",
+      "diveNumber": 159
     }
   ],
   "content": {
