@@ -6,59 +6,55 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-22T05:05:28+00:00",
+  "updatedAt": "2026-12-23T05:05:23+00:00",
   "answers": {
     "status": "prompt_only",
-    "dive_no": 159,
-    "prompt_date": "2026-12-22",
+    "dive_no": 160,
+    "prompt_date": "2026-12-23",
     "published_date": null,
-    "date": "2026-12-22",
-    "diveNumber": 159,
-    "sourceUrl": "https://krillion.run/answers/dive-159/",
+    "date": "2026-12-23",
+    "diveNumber": 160,
+    "sourceUrl": "https://krillion.run/answers/dive-160/",
     "confirmed_prompts": 0,
     "prompts": [
       {
         "index": 1,
-        "prompt": "Name something you pick up by its handle",
+        "prompt": "Name a dessert with a one-word name",
         "answers": []
       },
       {
         "index": 2,
-        "prompt": "Name a job that ends in -ist",
+        "prompt": "Name a fictional couple (like Romeo and Juliet)",
         "answers": []
       },
       {
         "index": 3,
-        "prompt": "Name a device designed to heat something up",
+        "prompt": "Name a publicly traded company",
         "answers": []
       },
       {
         "index": 4,
-        "prompt": "Name a country that ranks in its continent’s top 5 by population",
+        "prompt": "Name a living bird smaller than a chicken",
         "answers": []
       },
       {
         "index": 5,
-        "prompt": "Name a playing position in any professional sport (playing styles don't count)",
+        "prompt": "Name a TV show where the main character is a teenager (1,000+ IMDb votes)",
         "answers": []
       },
       {
         "index": 6,
-        "prompt": "Name something you fill with water before using it",
+        "prompt": "Name something that has layers",
         "answers": []
       },
       {
         "index": 7,
-        "prompt": "Name a movie where the main character's name is in the title (1,000+ IMDb votes)",
+        "prompt": "Name one of the world’s 100 most populous cities (by the UN)",
         "answers": []
       }
     ]
   },
   "recentAnswers": [
-    {
-      "date": "2026-12-16",
-      "diveNumber": 153
-    },
     {
       "date": "2026-12-17",
       "diveNumber": 154
@@ -82,6 +78,10 @@
     {
       "date": "2026-12-22",
       "diveNumber": 159
+    },
+    {
+      "date": "2026-12-23",
+      "diveNumber": 160
     }
   ],
   "content": {

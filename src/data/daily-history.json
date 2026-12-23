@@ -464,6 +464,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2026-12-23",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name a dessert with a one-word name",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name a fictional couple (like Romeo and Juliet)",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name a publicly traded company",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name a living bird smaller than a chicken",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name a TV show where the main character is a teenager (1,000+ IMDb votes)",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name something that has layers",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name one of the world’s 100 most populous cities (by the UN)",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [
