@@ -504,6 +504,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name a Christmas song or carol",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name something you trim",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name a country that has a coastline and isn’t an island nation",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name a kind of bar (any meaning, like a chocolate bar or a salad bar)",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name a TV show where the main character is female (1,000+ IMDb votes)",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name a word for someone in a particular age group (like toddler)",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name something animals can do that people can’t (natural abilities, like breathing underwater)",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [

@@ -6,59 +6,55 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-23T05:05:23+00:00",
+  "updatedAt": "2026-12-24T05:05:34+00:00",
   "answers": {
     "status": "prompt_only",
-    "dive_no": 160,
-    "prompt_date": "2026-12-23",
+    "dive_no": 161,
+    "prompt_date": "2026-12-24",
     "published_date": null,
-    "date": "2026-12-23",
-    "diveNumber": 160,
-    "sourceUrl": "https://krillion.run/answers/dive-160/",
+    "date": "2026-12-24",
+    "diveNumber": 161,
+    "sourceUrl": "https://krillion.run/answers/dive-161/",
     "confirmed_prompts": 0,
     "prompts": [
       {
         "index": 1,
-        "prompt": "Name a dessert with a one-word name",
+        "prompt": "Name a Christmas song or carol",
         "answers": []
       },
       {
         "index": 2,
-        "prompt": "Name a fictional couple (like Romeo and Juliet)",
+        "prompt": "Name something you trim",
         "answers": []
       },
       {
         "index": 3,
-        "prompt": "Name a publicly traded company",
+        "prompt": "Name a country that has a coastline and isn’t an island nation",
         "answers": []
       },
       {
         "index": 4,
-        "prompt": "Name a living bird smaller than a chicken",
+        "prompt": "Name a kind of bar (any meaning, like a chocolate bar or a salad bar)",
         "answers": []
       },
       {
         "index": 5,
-        "prompt": "Name a TV show where the main character is a teenager (1,000+ IMDb votes)",
+        "prompt": "Name a TV show where the main character is female (1,000+ IMDb votes)",
         "answers": []
       },
       {
         "index": 6,
-        "prompt": "Name something that has layers",
+        "prompt": "Name a word for someone in a particular age group (like toddler)",
         "answers": []
       },
       {
         "index": 7,
-        "prompt": "Name one of the world’s 100 most populous cities (by the UN)",
+        "prompt": "Name something animals can do that people can’t (natural abilities, like breathing underwater)",
         "answers": []
       }
     ]
   },
   "recentAnswers": [
-    {
-      "date": "2026-12-17",
-      "diveNumber": 154
-    },
     {
       "date": "2026-12-18",
       "diveNumber": 155
@@ -82,6 +78,10 @@
     {
       "date": "2026-12-23",
       "diveNumber": 160
+    },
+    {
+      "date": "2026-12-24",
+      "diveNumber": 161
     }
   ],
   "content": {
