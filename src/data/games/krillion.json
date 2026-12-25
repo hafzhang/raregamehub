@@ -6,59 +6,55 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-24T05:05:34+00:00",
+  "updatedAt": "2026-12-25T05:05:25+00:00",
   "answers": {
     "status": "prompt_only",
-    "dive_no": 161,
-    "prompt_date": "2026-12-24",
+    "dive_no": 162,
+    "prompt_date": "2026-12-25",
     "published_date": null,
-    "date": "2026-12-24",
-    "diveNumber": 161,
-    "sourceUrl": "https://krillion.run/answers/dive-161/",
+    "date": "2026-12-25",
+    "diveNumber": 162,
+    "sourceUrl": "https://krillion.run/answers/dive-162/",
     "confirmed_prompts": 0,
     "prompts": [
       {
         "index": 1,
-        "prompt": "Name a Christmas song or carol",
+        "prompt": "Name a chewy candy",
         "answers": []
       },
       {
         "index": 2,
-        "prompt": "Name something you trim",
+        "prompt": "Name a sport that ends in -ing",
         "answers": []
       },
       {
         "index": 3,
-        "prompt": "Name a country that has a coastline and isn’t an island nation",
+        "prompt": "Name a room or area in a hospital",
         "answers": []
       },
       {
         "index": 4,
-        "prompt": "Name a kind of bar (any meaning, like a chocolate bar or a salad bar)",
+        "prompt": "Name a character who dies in a movie released before 2020 (1,000+ IMDb votes)",
         "answers": []
       },
       {
         "index": 5,
-        "prompt": "Name a TV show where the main character is female (1,000+ IMDb votes)",
+        "prompt": "Name something you apply with a brush",
         "answers": []
       },
       {
         "index": 6,
-        "prompt": "Name a word for someone in a particular age group (like toddler)",
+        "prompt": "Name a place mentioned in Christian, Islamic, Jewish, or Hindu sacred texts",
         "answers": []
       },
       {
         "index": 7,
-        "prompt": "Name something animals can do that people can’t (natural abilities, like breathing underwater)",
+        "prompt": "Name a job where you visit people’s homes to provide a service",
         "answers": []
       }
     ]
   },
   "recentAnswers": [
-    {
-      "date": "2026-12-18",
-      "diveNumber": 155
-    },
     {
       "date": "2026-12-19",
       "diveNumber": 156
@@ -82,6 +78,10 @@
     {
       "date": "2026-12-24",
       "diveNumber": 161
+    },
+    {
+      "date": "2026-12-25",
+      "diveNumber": 162
     }
   ],
   "content": {

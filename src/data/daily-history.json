@@ -544,6 +544,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name a chewy candy",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name a sport that ends in -ing",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name a room or area in a hospital",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name a character who dies in a movie released before 2020 (1,000+ IMDb votes)",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name something you apply with a brush",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name a place mentioned in Christian, Islamic, Jewish, or Hindu sacred texts",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name a job where you visit people’s homes to provide a service",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [
