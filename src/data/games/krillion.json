@@ -6,59 +6,55 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-25T05:05:25+00:00",
+  "updatedAt": "2026-12-26T05:05:34+00:00",
   "answers": {
     "status": "prompt_only",
-    "dive_no": 162,
-    "prompt_date": "2026-12-25",
+    "dive_no": 163,
+    "prompt_date": "2026-12-26",
     "published_date": null,
-    "date": "2026-12-25",
-    "diveNumber": 162,
-    "sourceUrl": "https://krillion.run/answers/dive-162/",
+    "date": "2026-12-26",
+    "diveNumber": 163,
+    "sourceUrl": "https://krillion.run/answers/dive-163/",
     "confirmed_prompts": 0,
     "prompts": [
       {
         "index": 1,
-        "prompt": "Name a chewy candy",
+        "prompt": "Name a Christmas film",
         "answers": []
       },
       {
         "index": 2,
-        "prompt": "Name a sport that ends in -ing",
+        "prompt": "Name an app with red in its icon",
         "answers": []
       },
       {
         "index": 3,
-        "prompt": "Name a room or area in a hospital",
+        "prompt": "Name a sea, gulf or bay",
         "answers": []
       },
       {
         "index": 4,
-        "prompt": "Name a character who dies in a movie released before 2020 (1,000+ IMDb votes)",
+        "prompt": "Name a food or drink served at Christmas (as part of an established cultural tradition)",
         "answers": []
       },
       {
         "index": 5,
-        "prompt": "Name something you apply with a brush",
+        "prompt": "Name a type of place you pay to temporarily stay overnight",
         "answers": []
       },
       {
         "index": 6,
-        "prompt": "Name a place mentioned in Christian, Islamic, Jewish, or Hindu sacred texts",
+        "prompt": "Name something people get removed by a doctor or dentist (no external objects)",
         "answers": []
       },
       {
         "index": 7,
-        "prompt": "Name a job where you visit people’s homes to provide a service",
+        "prompt": "Name a country whose name contains at least 2 letters from the word “snow”.",
         "answers": []
       }
     ]
   },
   "recentAnswers": [
-    {
-      "date": "2026-12-19",
-      "diveNumber": 156
-    },
     {
       "date": "2026-12-20",
       "diveNumber": 157
@@ -82,6 +78,10 @@
     {
       "date": "2026-12-25",
       "diveNumber": 162
+    },
+    {
+      "date": "2026-12-26",
+      "diveNumber": 163
     }
   ],
   "content": {

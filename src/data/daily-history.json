@@ -584,6 +584,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name a Christmas film",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name an app with red in its icon",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name a sea, gulf or bay",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name a food or drink served at Christmas (as part of an established cultural tradition)",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name a type of place you pay to temporarily stay overnight",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name something people get removed by a doctor or dentist (no external objects)",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name a country whose name contains at least 2 letters from the word “snow”.",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [
