@@ -6,59 +6,55 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-26T05:05:34+00:00",
+  "updatedAt": "2026-12-27T05:05:36+00:00",
   "answers": {
     "status": "prompt_only",
-    "dive_no": 163,
-    "prompt_date": "2026-12-26",
+    "dive_no": 164,
+    "prompt_date": "2026-12-27",
     "published_date": null,
-    "date": "2026-12-26",
-    "diveNumber": 163,
-    "sourceUrl": "https://krillion.run/answers/dive-163/",
+    "date": "2026-12-27",
+    "diveNumber": 164,
+    "sourceUrl": "https://krillion.run/answers/dive-164/",
     "confirmed_prompts": 0,
     "prompts": [
       {
         "index": 1,
-        "prompt": "Name a Christmas film",
+        "prompt": "Name a makeup or haircare brand",
         "answers": []
       },
       {
         "index": 2,
-        "prompt": "Name an app with red in its icon",
+        "prompt": "Name something that has an electric version and a non-electric version",
         "answers": []
       },
       {
         "index": 3,
-        "prompt": "Name a sea, gulf or bay",
+        "prompt": "Name an artist or music group from outside the US with at least 500K monthly listeners on Spotify",
         "answers": []
       },
       {
         "index": 4,
-        "prompt": "Name a food or drink served at Christmas (as part of an established cultural tradition)",
+        "prompt": "Name a wild animal that lives in cities",
         "answers": []
       },
       {
         "index": 5,
-        "prompt": "Name a type of place you pay to temporarily stay overnight",
+        "prompt": "Name something that's legal in some countries and illegal in others (no violence or abuse)",
         "answers": []
       },
       {
         "index": 6,
-        "prompt": "Name something people get removed by a doctor or dentist (no external objects)",
+        "prompt": "Name a video game franchise with at least three games",
         "answers": []
       },
       {
         "index": 7,
-        "prompt": "Name a country whose name contains at least 2 letters from the word “snow”.",
+        "prompt": "Name a food that's smaller than a grape (one whole piece, not cut up)",
         "answers": []
       }
     ]
   },
   "recentAnswers": [
-    {
-      "date": "2026-12-20",
-      "diveNumber": 157
-    },
     {
       "date": "2026-12-21",
       "diveNumber": 158
@@ -82,6 +78,10 @@
     {
       "date": "2026-12-26",
       "diveNumber": 163
+    },
+    {
+      "date": "2026-12-27",
+      "diveNumber": 164
     }
   ],
   "content": {

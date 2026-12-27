@@ -624,6 +624,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name a makeup or haircare brand",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name something that has an electric version and a non-electric version",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name an artist or music group from outside the US with at least 500K monthly listeners on Spotify",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name a wild animal that lives in cities",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name something that's legal in some countries and illegal in others (no violence or abuse)",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name a video game franchise with at least three games",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name a food that's smaller than a grape (one whole piece, not cut up)",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [
