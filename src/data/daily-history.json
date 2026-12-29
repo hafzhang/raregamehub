@@ -704,6 +704,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name a country where bears live in the wild",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name something with physical numbered buttons",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name a movie set outside the US but still on our planet (1,000+ IMDb votes)",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name a job that only exists because of computers or the internet",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name a desert or mountain range",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name a music artist born in 2000 or later with over 500K monthly listeners on Spotify",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name something designed to be mounted on a wall or ceiling",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [
