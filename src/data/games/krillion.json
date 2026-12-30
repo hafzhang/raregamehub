@@ -6,59 +6,55 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-29T05:05:28+00:00",
+  "updatedAt": "2026-12-30T05:05:26+00:00",
   "answers": {
     "status": "prompt_only",
-    "dive_no": 166,
-    "prompt_date": "2026-12-29",
+    "dive_no": 167,
+    "prompt_date": "2026-12-30",
     "published_date": null,
-    "date": "2026-12-29",
-    "diveNumber": 166,
-    "sourceUrl": "https://krillion.run/answers/dive-166/",
+    "date": "2026-12-30",
+    "diveNumber": 167,
+    "sourceUrl": "https://krillion.run/answers/dive-167/",
     "confirmed_prompts": 0,
     "prompts": [
       {
         "index": 1,
-        "prompt": "Name a country where bears live in the wild",
+        "prompt": "Name something that gives off light without electricity",
         "answers": []
       },
       {
         "index": 2,
-        "prompt": "Name something with physical numbered buttons",
+        "prompt": "Name an international brand based in Europe",
         "answers": []
       },
       {
         "index": 3,
-        "prompt": "Name a movie set outside the US but still on our planet (1,000+ IMDb votes)",
+        "prompt": "Name a mental health condition",
         "answers": []
       },
       {
         "index": 4,
-        "prompt": "Name a job that only exists because of computers or the internet",
+        "prompt": "Name a pro sports team with yellow in its logo",
         "answers": []
       },
       {
         "index": 5,
-        "prompt": "Name a desert or mountain range",
+        "prompt": "Name a restaurant chain that serves burgers",
         "answers": []
       },
       {
         "index": 6,
-        "prompt": "Name a music artist born in 2000 or later with over 500K monthly listeners on Spotify",
+        "prompt": "Name a chemical element with 7 or more letters",
         "answers": []
       },
       {
         "index": 7,
-        "prompt": "Name something designed to be mounted on a wall or ceiling",
+        "prompt": "Name a country that shares a land border with Russia, China, Brazil, Germany, or the DRC",
         "answers": []
       }
     ]
   },
   "recentAnswers": [
-    {
-      "date": "2026-12-23",
-      "diveNumber": 160
-    },
     {
       "date": "2026-12-24",
       "diveNumber": 161
@@ -82,6 +78,10 @@
     {
       "date": "2026-12-29",
       "diveNumber": 166
+    },
+    {
+      "date": "2026-12-30",
+      "diveNumber": 167
     }
   ],
   "content": {

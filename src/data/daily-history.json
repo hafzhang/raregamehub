@@ -744,6 +744,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name something that gives off light without electricity",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name an international brand based in Europe",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name a mental health condition",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name a pro sports team with yellow in its logo",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name a restaurant chain that serves burgers",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name a chemical element with 7 or more letters",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name a country that shares a land border with Russia, China, Brazil, Germany, or the DRC",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [
