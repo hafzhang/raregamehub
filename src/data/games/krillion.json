@@ -6,59 +6,55 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-30T05:05:26+00:00",
+  "updatedAt": "2026-12-31T05:05:30+00:00",
   "answers": {
     "status": "prompt_only",
-    "dive_no": 167,
-    "prompt_date": "2026-12-30",
+    "dive_no": 168,
+    "prompt_date": "2026-12-31",
     "published_date": null,
-    "date": "2026-12-30",
-    "diveNumber": 167,
-    "sourceUrl": "https://krillion.run/answers/dive-167/",
+    "date": "2026-12-31",
+    "diveNumber": 168,
+    "sourceUrl": "https://krillion.run/answers/dive-168/",
     "confirmed_prompts": 0,
     "prompts": [
       {
         "index": 1,
-        "prompt": "Name something that gives off light without electricity",
+        "prompt": "Name a movie genre",
         "answers": []
       },
       {
         "index": 2,
-        "prompt": "Name an international brand based in Europe",
+        "prompt": "Name a fruit or vegetable that’s red or purple on the outside",
         "answers": []
       },
       {
         "index": 3,
-        "prompt": "Name a mental health condition",
+        "prompt": "Name a city or town that starts with S (10,000+ residents)",
         "answers": []
       },
       {
         "index": 4,
-        "prompt": "Name a pro sports team with yellow in its logo",
+        "prompt": "Name a job where you check people’s IDs",
         "answers": []
       },
       {
         "index": 5,
-        "prompt": "Name a restaurant chain that serves burgers",
+        "prompt": "Name a movie starring Ryan Reynolds, Ryan Gosling, Tom Cruise, Tom Holland, Jennifer Lawrence, or Jennifer Aniston",
         "answers": []
       },
       {
         "index": 6,
-        "prompt": "Name a chemical element with 7 or more letters",
+        "prompt": "Name something designed for people to lie down on",
         "answers": []
       },
       {
         "index": 7,
-        "prompt": "Name a country that shares a land border with Russia, China, Brazil, Germany, or the DRC",
+        "prompt": "Name a landlocked country, state, province, or territory (any first-level subdivision counts)",
         "answers": []
       }
     ]
   },
   "recentAnswers": [
-    {
-      "date": "2026-12-24",
-      "diveNumber": 161
-    },
     {
       "date": "2026-12-25",
       "diveNumber": 162
@@ -82,6 +78,10 @@
     {
       "date": "2026-12-30",
       "diveNumber": 167
+    },
+    {
+      "date": "2026-12-31",
+      "diveNumber": 168
     }
   ],
   "content": {

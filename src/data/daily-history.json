@@ -784,6 +784,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name a movie genre",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name a fruit or vegetable that’s red or purple on the outside",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name a city or town that starts with S (10,000+ residents)",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name a job where you check people’s IDs",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name a movie starring Ryan Reynolds, Ryan Gosling, Tom Cruise, Tom Holland, Jennifer Lawrence, or Jennifer Aniston",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name something designed for people to lie down on",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name a landlocked country, state, province, or territory (any first-level subdivision counts)",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [
