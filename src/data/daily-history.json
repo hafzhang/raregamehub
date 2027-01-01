@@ -824,6 +824,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name something invented in the last 100 years",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name an animal with a one-word name ending in -er or -or",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name a sauce or condiment brand",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name a TV show where the main character’s name is in the title (1,000+ IMDb votes)",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name a type of place covered in grass, trees, or other plants (like a forest or field)",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name something transparent (no liquids or gases)",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name a country still in 2026 when Germany enters 2027",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [

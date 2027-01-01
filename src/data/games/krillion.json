@@ -6,59 +6,55 @@
     "title": "Krillion Answer Today — Prompts, Confirmed Picks & Tier Guide",
     "description": "See today's Krillion Daily Dive prompts with every confirmed high-tier answer. Updated daily after the board closes, plus past dive archives."
   },
-  "updatedAt": "2026-12-31T05:05:30+00:00",
+  "updatedAt": "2027-01-01T05:05:21+00:00",
   "answers": {
     "status": "prompt_only",
-    "dive_no": 168,
-    "prompt_date": "2026-12-31",
+    "dive_no": 169,
+    "prompt_date": "2027-01-01",
     "published_date": null,
-    "date": "2026-12-31",
-    "diveNumber": 168,
-    "sourceUrl": "https://krillion.run/answers/dive-168/",
+    "date": "2027-01-01",
+    "diveNumber": 169,
+    "sourceUrl": "https://krillion.run/answers/dive-169/",
     "confirmed_prompts": 0,
     "prompts": [
       {
         "index": 1,
-        "prompt": "Name a movie genre",
+        "prompt": "Name something invented in the last 100 years",
         "answers": []
       },
       {
         "index": 2,
-        "prompt": "Name a fruit or vegetable that’s red or purple on the outside",
+        "prompt": "Name an animal with a one-word name ending in -er or -or",
         "answers": []
       },
       {
         "index": 3,
-        "prompt": "Name a city or town that starts with S (10,000+ residents)",
+        "prompt": "Name a sauce or condiment brand",
         "answers": []
       },
       {
         "index": 4,
-        "prompt": "Name a job where you check people’s IDs",
+        "prompt": "Name a TV show where the main character’s name is in the title (1,000+ IMDb votes)",
         "answers": []
       },
       {
         "index": 5,
-        "prompt": "Name a movie starring Ryan Reynolds, Ryan Gosling, Tom Cruise, Tom Holland, Jennifer Lawrence, or Jennifer Aniston",
+        "prompt": "Name a type of place covered in grass, trees, or other plants (like a forest or field)",
         "answers": []
       },
       {
         "index": 6,
-        "prompt": "Name something designed for people to lie down on",
+        "prompt": "Name something transparent (no liquids or gases)",
         "answers": []
       },
       {
         "index": 7,
-        "prompt": "Name a landlocked country, state, province, or territory (any first-level subdivision counts)",
+        "prompt": "Name a country still in 2026 when Germany enters 2027",
         "answers": []
       }
     ]
   },
   "recentAnswers": [
-    {
-      "date": "2026-12-25",
-      "diveNumber": 162
-    },
     {
       "date": "2026-12-26",
       "diveNumber": 163
@@ -82,6 +78,10 @@
     {
       "date": "2026-12-31",
       "diveNumber": 168
+    },
+    {
+      "date": "2027-01-01",
+      "diveNumber": 169
     }
   ],
   "content": {
