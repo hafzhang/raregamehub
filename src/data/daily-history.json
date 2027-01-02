@@ -864,6 +864,46 @@
           "answers": []
         }
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "prompts": [
+        {
+          "index": 1,
+          "prompt": "Name something that’s naturally white",
+          "answers": []
+        },
+        {
+          "index": 2,
+          "prompt": "Name something you wear on your hands, fingers, or wrists",
+          "answers": []
+        },
+        {
+          "index": 3,
+          "prompt": "Name a food that’s served rolled up",
+          "answers": []
+        },
+        {
+          "index": 4,
+          "prompt": "Name one of the 50 largest countries in the world by area",
+          "answers": []
+        },
+        {
+          "index": 5,
+          "prompt": "Name a dog breed that weighs under 25 pounds (11 kg) on average",
+          "answers": []
+        },
+        {
+          "index": 6,
+          "prompt": "Name a holiday celebrated anywhere in the world in January, February, March, or April",
+          "answers": []
+        },
+        {
+          "index": 7,
+          "prompt": "Name a 3+ letter word using only the letters in “HAPPY NEW YEAR” (letters can repeat)",
+          "answers": []
+        }
+      ]
     }
   ],
   "minellion": [
